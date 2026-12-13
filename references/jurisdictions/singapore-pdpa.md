@@ -21,8 +21,8 @@ high-risk projects.
    the legitimate interest outweighs any adverse effect, plus disclosure of reliance on the
    exception.
 
-**Expected** — the PDPC's 2021 Guide recommends DPIAs for any project likely to pose high
-risk; accountability-obligation enforcement has cited absent risk assessment as an
+**Expected** — the PDPC's 2021 Guide recommends individual DPIAs for each system or process
+that involves the handling of personal data, for example when creating a new system; accountability-obligation enforcement has cited absent risk assessment as an
 aggravating factor. UNVERIFIED.
 
 Screen conclusion: `regulatorConclusions["sg-pdpa"].assessmentRequired` — true where either

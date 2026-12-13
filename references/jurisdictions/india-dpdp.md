@@ -72,7 +72,7 @@ substitutions:
   **negative list** (none confirmed at recall) — plus sectoral localization (RBI payments
   data) that survives the Act. Verify current notifications.
 - **SDF extras:** annual audit, India-based DPO, and any algorithmic-software due-diligence
-  obligations attaching to SDFs under the Rules. UNVERIFIED.
+  obligations attaching to SDFs under the Rules. `[official publication]` (meity.gov.in, DPDP Rules read 2026-12-13)
 
 ## 4. Regulator engagement
 

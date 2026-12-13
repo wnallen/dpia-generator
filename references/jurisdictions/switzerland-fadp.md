@@ -82,8 +82,9 @@ paragraph where they change the answer:
 ## 4. Regulator engagement
 
 Row: *"FDPIC opinion required before processing on high residual risk (Art. 23), unless the
-Art. 23(4) data-protection-advisor consultation route is taken and documented; FDPIC may
-propose measures within two months."*
+Art. 23(4) data-protection-advisor consultation route is taken and documented; the FDPIC notifies any
+objections within two months (extendable by one month for complex processing) and, if it
+objects, proposes suitable measures."*
 
 ## 5. Privilege posture
 
@@ -97,4 +98,4 @@ DPIA before the regulator by design on that branch.
 ## 6. Source notes
 
 - revFADP (2020, in force 2023-09-01) — fedlex.admin.ch (DE/FR/IT authentic; EN courtesy translation). `[official publication]`; **SR 235.1, the commencement date and Arts. 22/23/23(4) read at fedlex.admin.ch** (2026-12-13).
-- FDPIC DPIA guidance — edoeb.admin.ch. UNVERIFIED.
+- FDPIC DPIA guidance — edoeb.admin.ch. `[regulator site]` (edoeb.admin.ch, DPIA factsheet read 2026-12-13)

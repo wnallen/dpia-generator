@@ -77,14 +77,14 @@ failures before quoting either number in a deliverable.
   the greater of **$10M or 3%** of gross global revenue and offences up to the greater of
   **$25M or 5%** (the ceiling is percentage-of-revenue, not a flat $25M), enforcement via a
   new Digital Safety and Data Protection Commission. **At second reading in the House of
-  Commons** (debate under way; reported 2026-09-30 and 2026-11-16), not yet referred to
+  Commons** (second-reading debate began 2026-11-30, sitting 175), not yet referred to
   committee, no amendments. **Not law**; do not assert its obligations, but flag it as
   incoming for long-lived processing. Also note the OPC's joint **OpenAI/ChatGPT findings
   (PIPEDA #2026-002, final, published 2026-05-06, joint with the CAI, OIPC-BC and OIPC-AB —
   the CAI's participation makes it citable on the Quebec limb too; initial ChatGPT training
   found non-compliant, complaint "well-founded and conditionally resolved")** as persuasive
-  guidance for AI-training assessments, and the OPC's **draft guidance on third-party
-  service providers (2026-09-10; comments to 2026-12-04)** for processor-heavy flows.
+  guidance for AI-training assessments, and the OPC's **guidance on assessing third-party
+  service providers (published 2026-09-10; comment period closed 2026-12-04, may be updated)** for processor-heavy flows.
   `[web search — verify]` (corroborated 2026-09-12; stage and dates 2026-11-21)
 - **Federal public sector:** the Treasury Board **Directive on Privacy Impact Assessment**
   makes PIAs mandatory for government institutions; relevant only when the client is or
@@ -123,4 +123,4 @@ analysis, per the destination check.
 - Quebec **anonymization regulation** (adopted May 2024): the anonymization-register duty
   applies from **2025-01-01** — a Section 6 line where the processing relies on
   anonymization. `[web search — verify]` (corroborated 2026-08-11)
-- OPC PIA guidance; TBS Directive on Privacy Impact Assessment — priv.gc.ca / tbs-sct.canada.ca. UNVERIFIED.
+- OPC PIA guidance; TBS Directive on Privacy Impact Assessment — priv.gc.ca / tbs-sct.canada.ca. `[regulator site]` (priv.gc.ca PIA topic page read 2026-12-13; existence only, contents not read)
