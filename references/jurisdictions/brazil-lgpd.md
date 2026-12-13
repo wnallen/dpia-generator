@@ -77,7 +77,7 @@ spine**; nothing in it is surplus for Brazil. Additions:
   2026-01-27; coordinated unilateral decisions — the Brazilian leg is **Resolução CD/ANPD
   nº 32, de 26 de janeiro de 2026**, the ANPD's first adequacy decision, recognizing the
   EU; the EU leg is **Commission Implementing Decision (EU) 2026/179**, C(2026) 373, in
-  force 2026-01-28, reviewed within four years): the EU limb's transfer to Brazil no longer
+  force on notification 2026-01-26 (OJ 2026-01-28), first review after four years): the EU limb's transfer to Brazil no longer
   needs SCCs + TIA, and the Brazil→EU leg has an adequacy route — check each direction's
   instrument before citing. `[web search — verify]` (corroborated 2026-09-12; decision
   number 2026-11-21)

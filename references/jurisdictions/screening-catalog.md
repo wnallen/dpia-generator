@@ -113,21 +113,21 @@ applies suppletorily where not contradictory). The public-sector **LGPDPPSO** (a
 materially modifying public-facing systems — relevant only where the client is or serves a
 Mexican public body. *(Added 2026-08-11; re-checked 2026-11-21.)*
 
-## Chile — Ley 21.719 (entry into force in flux — check the date on every run)
+## Chile — Ley 21.719 (entry into force postponed by Ley 21.855 — see below)
 
 Chile's new data protection law (published 2024-12-13) creates an **Agencia de Protección de
 Datos Personales** and a GDPR-shaped regime with a **prior data-protection impact assessment
-for high-risk processing** (large-scale processing, profiling, sensitive data and similar
-triggers — cite the article only after a fetch). **Entry into force is 2027-10-15, not
-2026-12-01:** the first transitory article, as consolidated on LeyChile, now reads "entrarán
-en vigencia el 15 de octubre de 2027" — so the government bill postponing the law (and
-enlarging the Agency's board from three to five), which passed the **Senate on 2026-10-28**
-and the **Chamber of Deputies around 2026-11-17**, has been applied to the official text. The
-amending law's number and Diario Oficial date were not captured, and the board change was not
-read. Nothing bites until October 2027; state that date, with the date checked, in any
-Chile-scope cover note. Regulator: the Agency (once constituted). `[web search — verify]`
-(camara.cl and senado.cl pages seen 2026-11-21) (bcn.cl LeyChile consolidated text, first
-transitory article read 2026-12-13; tag left because the DPIA duty and its triggers are still unread)
+for high-risk processing** (Art. 15 ter of Ley 19.628 as inserted by Ley 21.719: always
+required for systematic and exhaustive automated evaluation, including profiling, with
+significant legal effects; massive or large-scale processing; systematic monitoring of a
+publicly accessible area; and sensitive or specially protected data processed under a
+consent exception). **Entry into force is 2027-10-15, not
+2026-12-01:** **Ley 21.855** (Diario Oficial No. 44606) replaced the date in the first
+transitory article, which now reads "entrarán en vigencia el 15 de octubre de 2027". Nothing
+bites until October 2027; state that date, with the date checked, in any Chile-scope cover
+note. Regulator: the Agency (once constituted). `[web search — verify]` (bcn.cl LeyChile:
+consolidated text, Ley 21.855 and Art. 15 ter read 2026-12-13; tag left because the original
+publication date was not read in a save)
 
 ## Sri Lanka — Personal Data Protection Act No. 9 of 2022
 
@@ -137,11 +137,18 @@ processors) only** — not the whole Act. Part V (the Authority) has been in ope
 2023-07-17 and Parts VI, VIII, IX and X since 2023-12-01; as at 2026-11-16 **no date is
 appointed for Part II (data-subject rights), Part IV (solicited messages) or Part VII
 (penalties)**. The Act was amended by Amendment Act No. 22 of 2025 (certified 2025-10-30),
-which leaves commencement to ministerial Orders. The Act requires
-a **DPIA before high-risk processing** (recalled s. 24 — verify) and a DPO for designated
-controllers. Regulator: Data Protection Authority of Sri Lanka. Not yet operative; flag as
+which leaves commencement to ministerial Orders. **Section 24** (in Part III, so in operation from 2027-01-01) requires a controller to carry
+out a **personal data protection impact assessment before** processing that involves a
+systematic and extensive evaluation of personal data (including profiling), systematic
+monitoring of publicly accessible areas or telecommunication networks, or any processing
+determined by rules — an enumerated list, not a general high-risk test. As amended by Act
+No. 22 of 2025 the assessment is submitted to the Authority **on written request** only, and
+the prior-consultation subsections of s. 25 were repealed. **Section 20** requires
+controllers and processors to designate a DPO where the processing is by a Ministry or
+government department or their core activities meet the listed monitoring, special-category
+or risk criteria. Regulator: Data Protection Authority of Sri Lanka. Not yet operative; flag as
 incoming for long-lived processing with Sri Lankan data subjects. `[web search — verify]`
-(dpa.gov.lk implementation-status page read 2026-12-13; the gazette itself and the DPIA section not read)
+(dpa.gov.lk implementation-status page, Act No. 9 of 2022 ss. 20, 24–25 and Amendment Act No. 22 of 2025 read 2026-12-13; the gazette itself, and whether the 2025 amendments have themselves been brought into operation, not read)
 
 ## Oman — PDPL (Royal Decree 6/2022) as amended by Royal Decree 68/2026
 

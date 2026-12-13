@@ -7,7 +7,7 @@ Consult this catalog in Step 1 before web-searching for analogs. **Read the inde
 | Processing looks like | Read the section | Anchor entries |
 |---|---|---|
 | Any DPIA (methodology, scales, triggering, TIA method) | Cross-Cutting Primary Sources | CNIL PIA guides; WP248rev01; EDPB harmonised template; ICO hub; EDPB Rec. 01/2020; CNIL TIA guide |
-| Live facial recognition, biometric matching, watchlists | Sector: Live Facial Recognition | Met Police RFR DPIA; ICO LFR case studies and 2021 opinion |
+| Live facial recognition, biometric matching, watchlists | Sector: Live Facial Recognition | Met Police RFR DPIA; ICO LFR case study and 2019/2021 opinions |
 | Workplace biometrics (T&A, access control) | Sector: Workplace Biometric | CNIL Model Regulation 2019; ICO v Serco (2024); AEPD 2023 |
 | AI in hiring, performance, workforce management | Sector: AI-Powered HR | ICO AI-in-HR expectation; EU AI Act Annex III; WP251rev01 |
 | Non-EU SaaS vendor or sub-processor; any transfer | Sector: EU-to-US Transfer | Schrems II; DPF live list; EDPB Opinion 5/2023 |
@@ -86,7 +86,7 @@ ICO case studies hub: https://ico.org.uk/for-organisations/law-enforcement/case-
 
 Best for: shorter, didactic worked examples of LFR DPIA reasoning, useful for adapting the reasoning down to a smaller/private-sector deployment.
 
-**ICO opinion on use of LFR by law enforcement (2021)** — establishes ICO's expectations on necessity, proportionality, and watchlist design. Useful even for private-sector facial recognition because ICO has signaled it expects equivalent rigor.
+**ICO Opinions on LFR — law enforcement (2019) and "The use of live facial recognition technology in public places" (18 June 2021)** — the 2019 Opinion sets expectations for police use; the 2021 Opinion applies the necessity, proportionality and watchlist reasoning to controllers outside law enforcement, so it is the direct authority for private-sector facial recognition. Both on ico.org.uk.
 
 ### Workplace Biometric Time-and-Attendance / Access Control
 
