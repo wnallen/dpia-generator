@@ -36,12 +36,12 @@ The provisions this skill relies on, and what each is cited for:
 | Art. 35(2) | The obligation to seek the DPO's advice |
 | Art. 35(9) | Views of data subjects where appropriate |
 | Art. 36(1) | Prior consultation on residual high risk — the flag |
-| Recitals 84, 90, 91 | Mitigation measures; nature/scope/context/purposes; large-scale processing |
+| Recitals 84, 90, 91 | Evaluating the risk's origin, nature, particularity and severity; nature/scope/context/purposes and the mitigation measures; large-scale processing |
 | Art. 5(1)(b)–(e) | Purpose limitation, minimisation, accuracy, storage limitation — Section 2 |
 | Art. 6(1)(a)–(f) | Lawful basis; the closing paragraph excluding (f) for public authorities |
 | Art. 9(1), 9(2)(a)–(j) | Special-category prohibition and conditions |
 | Art. 10 | Criminal convictions and offences data |
-| Art. 22(1)–(3) | Automated decision-making; the "meaningful information about the logic" standard |
+| Art. 22(1)–(3); Arts. 13(2)(f), 14(2)(g), 15(1)(h) | Automated decision-making; the "meaningful information about the logic involved" standard (which sits in the three transparency/access provisions, not in Art. 22) |
 | Arts. 12–22 | Data subject rights feasibility — §2.7 |
 | Art. 28(2), 28(3) | Processor and sub-processor obligations |
 
@@ -55,7 +55,7 @@ The UK GDPR as it forms part of retained EU law, read with the DPA 2018 (c. 12).
 
 ### Data (Use and Access) Act 2025
 
-`[web search — verify]` **Chapter 18** — Data (Use and Access) Act 2025 (c. 18), Royal Assent **19 June 2025**. Official text: `https://www.legislation.gov.uk/ukpga/2025/18` (the "bare year path" problem is resolved — the chapter number is 18). Main data-protection provisions commenced **2026-02-05** via the Commencement No. 6 Regulations, **SI 2026/82** (corroborated 2026-08-11); consequential/transitional provisions (incl. Information Commission preparation) in **SI 2026/386**; the Information Commission replaced the ICO on **2026-09-30** under Commencement No. 9, **SI 2026/1015** (corroborated 2026-09-23; handover confirmed effective 2026-11-21 — chair vacant, Deputy Chair Maggie Carver acting, interim CEO Paul Arnold, sponsor department now DCMS). Cite the specific amending section, not the Act as a whole. (legislation.gov.uk read 2026-12-13: the chapter number and Royal Assent date, SI 2026/82 reg. 2, SI 2026/1015 reg. 2 and SI 2026/386 reg. 1 — the handover personnel and sponsor-department details were not read at an official source and keep this entry at web-search level) Substantive analysis is in `references/jurisdictions/uk-gdpr.md`.
+`[official publication]` **Chapter 18** — Data (Use and Access) Act 2025 (c. 18), Royal Assent **19 June 2025**. Official text: `https://www.legislation.gov.uk/ukpga/2025/18` (the "bare year path" problem is resolved — the chapter number is 18). Main data-protection provisions commenced **2026-02-05** via the Commencement No. 6 Regulations, **SI 2026/82** (corroborated 2026-08-11); amendments consequential on the Information Commission provisions (ss. 117–119), in force with s. 119, in **SI 2026/386**; the Information Commission replaced the ICO on **2026-09-30** under Commencement No. 9, **SI 2026/1015** (legislation.gov.uk read 2026-12-13: the chapter number and Royal Assent date, SI 2026/82 reg. 2, SI 2026/1015 regs 2–3 and SI 2026/386 regs 1–3). Cite the specific amending section, not the Act as a whole. Substantive analysis is in `references/jurisdictions/uk-gdpr.md`.
 
 ### US state statutes and rules (Phase 1 modules)
 
@@ -73,7 +73,7 @@ The **section identifiers** below were corroborated by independent web search on
 ### Brazil (Phase 2 module)
 
 - **Lei nº 13.709/2018 (LGPD)** — `[web search — verify]` RIPD at **Arts. 5(XVII) and 38**; Art. 38 sole paragraph prescribes the minimum content (types of data, collection/security methodology, risk-mitigation analysis). Confirmed by web search on 2026-08-04; official text: planalto.gov.br `/ccivil_03/_ato2015-2018/2018/lei/l13709.htm`.
-- **ANPD resolutions** — **correction from verification (2026-08-04, refined 2026-11-21):** Resolução CD/ANPD **nº 2, de 27 de janeiro de 2022** is the **small-agents** regulation ("agentes de tratamento de pequeno porte"); its **Art. 4 defines "alto risco" (general and specific criteria) for the purposes of that regime**, and the ANPD applies the same criteria as **non-exhaustive guidance** more generally — so cite it as the small-agents regulation whose high-risk definition the ANPD reuses, never as a binding general high-risk list. The ANPD board **rejected the draft high-risk orientation guide (~2026-09-24, Voto 11/2025/DIR-MW/CD)** and routed high-risk criteria into the still-pending RIPD regulation. **Resolved (2026-08-11):** the international-transfer regulation and Brazilian SCCs are **Resolução CD/ANPD nº 19, de 23 de agosto de 2024** (`[web search — verify]` — number/date confirmed against the gov.br listing surfaced by search; SCC grace period ended 2025-08-23). RIPD regulation still pending as of 2026-11-21; see the module's volatility banner. **EU–Brazil mutual adequacy adopted 2026-01-26** (announced 2026-01-27): the EU leg is **Commission Implementing Decision (EU) 2026/179** of 26 January 2026 (C(2026) 373; OJ and in force 28 January 2026; review within four years — EUR-Lex `eli/dec_impl/2026/179`, corroborated 2026-11-21), the Brazilian leg **Resolução CD/ANPD nº 32, de 26 de janeiro de 2026** — see the module's transfer notes.
+- **ANPD resolutions** — **correction from verification (2026-08-04, refined 2026-11-21):** Resolução CD/ANPD **nº 2, de 27 de janeiro de 2022** is the **small-agents** regulation ("agentes de tratamento de pequeno porte"); its **Art. 4 defines "alto risco" (general and specific criteria) for the purposes of that regime**, and the ANPD applies the same criteria as **non-exhaustive guidance** more generally — so cite it as the small-agents regulation whose high-risk definition the ANPD reuses, never as a binding general high-risk list. The ANPD board **rejected the draft high-risk orientation guide (~2026-09-24, Voto 11/2025/DIR-MW/CD)** and routed high-risk criteria into the still-pending RIPD regulation. **Resolved (2026-08-11):** the international-transfer regulation and Brazilian SCCs are **Resolução CD/ANPD nº 19, de 23 de agosto de 2024** (`[web search — verify]` — number/date confirmed against the gov.br listing surfaced by search; SCC grace period ended 2025-08-23). RIPD regulation still pending as of 2026-11-21; see the module's volatility banner. **EU–Brazil mutual adequacy adopted 2026-01-26** (announced 2026-01-27): the EU leg is **Commission Implementing Decision (EU) 2026/179** of 26 January 2026 (C(2026) 373; OJ 28 January 2026; took effect on notification, 26 January 2026; first review after four years — EUR-Lex `eli/dec_impl/2026/179`, corroborated 2026-11-21), the Brazilian leg **Resolução CD/ANPD nº 32, de 26 de janeiro de 2026** — see the module's transfer notes.
 
 ### China (Phase 2 module)
 
@@ -101,11 +101,11 @@ All corroborated by web search on 2026-08-04 (`[web search — verify]`); primar
 
 ### Regulation (EU) 2024/1689 (EU AI Act), as amended by Regulation (EU) 2026/1744
 
-Cited for: Art. 6 and Annex III high-risk classification (employment, biometrics, education, credit, law enforcement); Art. 27 deployer Fundamental Rights Impact Assessment, which is additional to and not satisfied by a DPIA. **Timing (corroborated 2026-08-11):** the "Digital Omnibus on AI" — **Regulation (EU) 2026/1744**, OJ 24 July 2026, in force 27 July 2026 — postponed the Annex III high-risk obligations (incl. Art. 27) to **2027-12-02** and Annex I embedded high-risk to 2028-08-02, as fixed dates; Art. 50 transparency duties applied from 2026-08-02 as originally scheduled. **AI Office draft Art. 27 FRIA template and explanatory notice published 2026-11-16** (feedback to 2027-01-15; Commission adoption pending); Commission Art. 50 Guidelines approved 2026-07-20; Code of Practice on transparency of AI-generated content found adequate July 2026 (corroborated 2026-11-21). `[web search — verify]` — the amending regulation's text has not been fetched. **Verify the CELEX identifiers and the Annex III sub-paragraph before citing** — this instrument pair is newer than the rest of this register and its numbering is the one most often misremembered.
+Cited for: Art. 6 and Annex III high-risk classification (employment, biometrics, education, credit, law enforcement); Art. 27 deployer Fundamental Rights Impact Assessment, which is a separate duty from the DPIA — though since Regulation (EU) 2026/1744 replaced Art. 27(4), a deployer may cross-refer to or include the DPIA sections that already meet an Art. 27 obligation. **Timing (corroborated 2026-08-11):** the "Digital Omnibus on AI" — **Regulation (EU) 2026/1744**, OJ 24 July 2026, in force 27 July 2026 — postponed the Annex III high-risk obligations (incl. Art. 27) to **2027-12-02** and Annex I embedded high-risk to 2028-08-02, as fixed dates; Art. 50 transparency duties applied from 2026-08-02 as originally scheduled. **AI Office draft Art. 27 FRIA template and explanatory notice published 2026-11-16** (feedback to 2027-01-15; Commission adoption pending); Commission Art. 50 Guidelines approved 2026-07-20; Code of Practice on transparency of AI-generated content found adequate July 2026 (corroborated 2026-11-21). `[web search — verify]` (Regulation (EU) 2026/1744 text and EUR-Lex record read 2026-12-13 for the OJ date, entry into force, the 2027-12-02 / 2028-08-02 dates and Art. 27(4)–(5); the FRIA template, Guidelines and Code of Practice items were not read). **Verify the CELEX identifiers and the Annex III sub-paragraph before citing** — this instrument pair is newer than the rest of this register and its numbering is the one most often misremembered.
 
 ---
 
-## Tier B — guidance, opinions and case law. All UNVERIFIED (some web-corroborated).
+## Tier B — guidance, opinions and case law. UNVERIFIED unless an entry's own Status line says otherwise.
 
 Each entry: what it is, what it is cited for, where to verify, and what to capture when you do.
 
@@ -115,20 +115,20 @@ Article 29 Working Party, "Guidelines on Data Protection Impact Assessment (DPIA
 
 - **Cited for:** the nine criteria; the "two or more indicates high risk" rule of thumb; employees as vulnerable data subjects; the acceptance criteria a regulator checks a DPIA against.
 - **Verify at:** `https://ec.europa.eu/newsroom/article29/items/611236`
-- **Capture:** the section number for the nine criteria, and the annex number for the acceptance criteria. This skill cites both in most DPIAs and currently cites neither by number.
-- **Status:** UNVERIFIED.
+- **Capture:** nine criteria — section III.B.a; acceptance criteria — Annex 2.
+- **Status:** `[regulator site]` (PDF read twice at ec.europa.eu and the EDPB endorsement at edpb.europa.eu, 2026-12-13).
 
 ### WP251rev01 — WP29 Guidelines on Automated Decision-Making and Profiling
 
 - **Cited for:** what makes human review meaningful rather than nominal; the Art. 22 analysis in §2.7.
 - **Capture:** the passage on human review having authority and competence to change the decision. This is the single most load-bearing citation in any AI-in-HR DPIA and it should never go out unpinpointed.
-- **Status:** UNVERIFIED.
+- **Status:** `[regulator site]` (WP251 rev.01 read at ec.europa.eu 2026-12-13; passage: "It should be carried out by someone who has the authority and competence to change the decision."; page number still to capture).
 
 ### EDPB Recommendations 01/2020 — supplementary measures for transfers
 
 - **Cited for:** the six-step transfer methodology; supplementary measures; whether SCCs suffice for a given transfer.
 - **Capture:** the step numbering, and the paragraph on encryption with keys held outside the importer's jurisdiction.
-- **Status:** UNVERIFIED. Confirm the current version — these Recommendations were revised after adoption.
+- **Status:** `[regulator site]` — current version is the final one adopted 18 June 2021 after public consultation (PDF and document page read at edpb.europa.eu 2026-12-13).
 
 ### CNIL PIA guides (Methodology / Templates / Knowledge bases)
 
@@ -187,26 +187,26 @@ Commission implementing decision on the adequate level of protection under the E
 
 ### EDPB draft Guidelines 02/2026 (anonymisation) and 03/2026 (web scraping for generative AI)
 
-Adopted in draft at the 7 July 2026 plenary; **consultation closed 30 October 2026; finals not issued as of 2026-11-21** — drafts, citable only as drafts until the finals issue.
+Adopted in draft at the 7 July 2026 plenary; **consultation closed 30 October 2026; finals not issued as of 2026-12-13** — drafts, citable only as drafts until the finals issue.
 
 - **Cited for:** the EU position on anonymisation thresholds and on scraping personal data for generative-AI training — load-bearing for AI-training DPIAs.
 - **Verify at:** edpb.europa.eu (news and public-consultation pages); check whether the final versions have issued before citing.
-- **Status:** `[web search — verify]` (existence and consultation window corroborated 2026-09-12; documents not fetched).
+- **Status:** `[regulator site]` (both draft PDFs, the consultation page and the document pages read at edpb.europa.eu 2026-12-13).
 
 ### EDPB draft Guidelines 04/2026 (administrative fines in relation to other corrective powers) and final DSA–GDPR interplay guidelines
 
-Adopted at the 17 September 2026 plenary (press release 21 September): **Guidelines 04/2026** are a draft — a five-step methodology for whether to fine at all, with 14 worked examples — **consultation closed 2026-11-13; final not issued as of 2026-11-21**; the **DSA–GDPR interplay guidelines (Guidelines 3/2025, version 2.0)** are the final version after consultation.
+Adopted at the 17 September 2026 plenary (press release 21 September): **Guidelines 04/2026** are a draft — a five-step methodology for whether to fine at all, with 14 worked examples — **consultation closed 2026-11-13; final not issued as of 2026-12-13**; the **DSA–GDPR interplay guidelines (Guidelines 3/2025, version 2.0)** are the final version after consultation.
 
 - **Cited for:** likely enforcement posture in a DPIA's Section 5 (fine vs. other corrective measure) and, for intermediary-service processing, the DSA/GDPR boundary.
 - **Verify at:** edpb.europa.eu news and guideline pages.
-- **Status:** `[web search — verify]` (existence, status and consultation window corroborated 2026-09-23; adoption date and closure 2026-11-21; documents not fetched).
+- **Status:** `[regulator site]` (press release, both PDFs and the document page read at edpb.europa.eu 2026-12-13).
 
 ### EDPB Guidelines 1/2024 on legitimate interest — final version 2.0 (10 November 2026)
 
 - **Cited for:** the Art. 6(1)(f) three-part test (purpose, necessity, balancing) in every §2.2 LIA; the 2024 consultation draft is superseded.
 - **Verify at:** edpb.europa.eu (guidelines list).
 - **Capture:** the paragraphs on the balancing test and on reasonable expectations, and anything the final says on AI training.
-- **Status:** `[web search — verify]` (adoption corroborated 2026-11-21 across several secondary reports; document not fetched).
+- **Status:** `[regulator site]` (version 2.0 PDF and document page read at edpb.europa.eu 2026-12-13).
 
 ### EDPB 2027 Coordinated Enforcement Framework — automated decision-making, including AI in recruitment
 
@@ -218,7 +218,7 @@ Adopted at the 17 September 2026 plenary (press release 21 September): **Guideli
 
 - **Cited for:** wearables/always-on-camera DPIAs (1/2026, 13 October 2026, with the "connected gaze" report); the Korea adequacy decision's continued validity and four-year review cycle (2/2026, 10 November 2026, with Commission report COM(2026) 384 of 23 July 2026); onward transfers under EU SCCs using Council of Europe or Ibero-American RIPD model clauses subject to the Commission's FAQ conditions (3/2026, 10 November 2026); processor-BCR applications (Recommendations 1/2026).
 - **Verify at:** edpb.europa.eu news and documents pages.
-- **Status:** `[web search — verify]` (corroborated 2026-11-21 against EDPB news pages surfaced by search; documents not fetched).
+- **Status:** `[regulator site]` (all four documents read at edpb.europa.eu 2026-12-13).
 
 ### CNIL — simplified-procedure sanctions for missing DPIAs (9 November 2026)
 
@@ -229,7 +229,7 @@ Adopted at the 17 September 2026 plenary (press release 21 September): **Guideli
 
 ### EDPB harmonised DPIA template (v1.0, 2026)
 
-Adopted 10 March 2026, published 14 April 2026 with an Explainer; consultation closed 9 June 2026; **final version still not issued as of 2026-11-21, and no national SA adoption found**.
+Adopted 10 March 2026, published 14 April 2026 with an Explainer; consultation closed 9 June 2026; **final version still not issued as of 2026-12-13 (EDPB consultation page), and no national SA adoption found as of 2026-11-21**.
 
 - **Cited for:** the standardised DPIA documentation structure SAs are expected to adopt or align with; complements (does not supersede) WP248rev01.
 - **Verify at:** edpb.europa.eu (news and public-consultation pages).
@@ -240,7 +240,7 @@ Adopted 10 March 2026, published 14 April 2026 with an Explainer; consultation c
 
 - **Cited for:** UK triggering analysis; the ICO's own mandatory-DPIA categories; ICO expectations on AI in HR. URLs in `published-dpias.md`.
 - **Capture:** the ICO list entries actually relied on, individually — "the ICO list" is not a pinpoint.
-- **Status:** UNVERIFIED. ICO guidance is being revised following the DUAA, now by the Information Commission (from 2026-09-30; the DPIA pages reportedly carry an under-review banner); check the page date and publisher.
+- **Status:** `[regulator site]` ICO guidance is being revised following the DUAA, now by the Information Commission (from 2026-09-30; the DPIA hub and the "When do we need to do a DPIA?" page carry an under-review banner and still list ten Art. 35(4) operations — read 2026-12-13); check the page date and publisher.
 
 ### ICO enforcement — Serco Leisure (February 2024)
 
@@ -272,8 +272,8 @@ Adopted 10 March 2026, published 14 April 2026 with an Explainer; consultation c
 ### EDPB Guidelines 05/2020 on consent
 
 - **Cited for:** consent is generally not freely given in employment and other power-imbalanced contexts — the §2.2 lawful-basis analysis.
-- **Capture:** the paragraph on imbalance of power.
-- **Status:** UNVERIFIED.
+- **Capture:** section 3.1.1 (imbalance of power), including its employment paragraph.
+- **Status:** `[regulator site]` (PDF read at edpb.europa.eu 2026-12-13).
 
 ### Poplavska et al., "From Prescription to Description: Mapping the GDPR to a Privacy Policy Corpus Annotation Scheme" (JURIX 2020)
 
