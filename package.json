@@ -1,6 +1,6 @@
 {
   "name": "dpia-generator",
-  "version": "4.5.0",
+  "version": "4.5.1",
   "private": true,
   "description": "Manifest-driven DPIA .docx assembler and its regression suite for the dpia-generator Claude Skill.",
   "license": "MIT",
@@ -8,7 +8,7 @@
     "test": "node scripts/run_regression.js"
   },
   "dependencies": {
-    "docx": "9.16.0"
+    "docx": "9.16.2"
   },
   "engines": {
     "node": ">=20"

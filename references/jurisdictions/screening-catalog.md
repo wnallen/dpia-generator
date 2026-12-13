@@ -118,24 +118,30 @@ Mexican public body. *(Added 2026-08-11; re-checked 2026-11-21.)*
 Chile's new data protection law (published 2024-12-13) creates an **Agencia de Protección de
 Datos Personales** and a GDPR-shaped regime with a **prior data-protection impact assessment
 for high-risk processing** (large-scale processing, profiling, sensitive data and similar
-triggers — cite the article only after a fetch). **Statutory entry into force is
-2026-12-01.** A government bill postponing it to **2027-10-15** (and enlarging the Agency's
-board from three to five) passed the **Senate on 2026-10-28** and the **Chamber of Deputies
-around 2026-11-17**, and was dispatched for promulgation on 2026-11-20; **publication in the
-Diario Oficial had not been confirmed as of 2026-11-21**. If it is not published before 1
-December 2026 the law is in force on that date; if it is, nothing bites until October 2027.
-State which branch applies, with the date checked, in any Chile-scope cover note. Regulator:
-the Agency (once constituted). `[web search — verify]` (camara.cl and senado.cl pages seen
-2026-11-21)
+triggers — cite the article only after a fetch). **Entry into force is 2027-10-15, not
+2026-12-01:** the first transitory article, as consolidated on LeyChile, now reads "entrarán
+en vigencia el 15 de octubre de 2027" — so the government bill postponing the law (and
+enlarging the Agency's board from three to five), which passed the **Senate on 2026-10-28**
+and the **Chamber of Deputies around 2026-11-17**, has been applied to the official text. The
+amending law's number and Diario Oficial date were not captured, and the board change was not
+read. Nothing bites until October 2027; state that date, with the date checked, in any
+Chile-scope cover note. Regulator: the Agency (once constituted). `[web search — verify]`
+(camara.cl and senado.cl pages seen 2026-11-21) (bcn.cl LeyChile consolidated text, first
+transitory article read 2026-12-13; tag left because the DPIA duty and its triggers are still unread)
 
 ## Sri Lanka — Personal Data Protection Act No. 9 of 2022
 
-A commencement order gazetted around 2026-07-22 brings the substantive Parts into operation
-on **2027-01-01**; Part VII (administrative penalties) is not yet commenced. The Act requires
+Extraordinary Gazette No. 2498/16 of 2026-07-22 appoints **2027-01-01** as the commencement
+date for **ss. 2 and 3, Part I (processing of personal data) and Part III (controllers and
+processors) only** — not the whole Act. Part V (the Authority) has been in operation since
+2023-07-17 and Parts VI, VIII, IX and X since 2023-12-01; as at 2026-11-16 **no date is
+appointed for Part II (data-subject rights), Part IV (solicited messages) or Part VII
+(penalties)**. The Act was amended by Amendment Act No. 22 of 2025 (certified 2025-10-30),
+which leaves commencement to ministerial Orders. The Act requires
 a **DPIA before high-risk processing** (recalled s. 24 — verify) and a DPO for designated
 controllers. Regulator: Data Protection Authority of Sri Lanka. Not yet operative; flag as
 incoming for long-lived processing with Sri Lankan data subjects. `[web search — verify]`
-(2026-11-21; gazette not fetched)
+(dpa.gov.lk implementation-status page read 2026-12-13; the gazette itself and the DPIA section not read)
 
 ## Oman — PDPL (Royal Decree 6/2022) as amended by Royal Decree 68/2026
 

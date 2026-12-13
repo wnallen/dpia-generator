@@ -6,23 +6,23 @@ regime). The revised Federal Act on Data Protection (in force 2023-09-01) mirror
 nuance that keeps this regime **non-derivable** in the builder despite having a true
 prior-consultation mechanism.
 
-> **Sourcing status (2026-08-04):** fedlex.admin.ch returns HTTP 403 to the fetch tool. A
-> web-search corroboration pass on 2026-08-04 **confirmed SR 235.1, Art. 22 (DPIA), Art. 23
-> (FDPIC consultation) and Art. 23(4) (the data-protection-adviser alternative)**, and the
-> 2023-09-01 in-force date; those carry `[web search — verify]`. Article pinpoints still require
-> a fetch to reach `[official publication]`.
+> **Sourcing status (2026-12-13):** the consolidated text of SR 235.1 (status as of 2023-09-01)
+> was fetched from fedlex.admin.ch — the EN courtesy translation and the authentic DE text — and
+> **Art. 22 (DPIA), Art. 23 (FDPIC consultation) and Art. 23(4) (the data-protection-adviser
+> alternative)** were read, with the 2023-09-01 commencement date; those carry
+> `[official publication]`. The transfer, AI and guidance notes below keep their own tags.
 
 ## 1. Instrument and statute
 
 - **revFADP Art. 22:** DPIA required where the intended processing is likely to result in a
   **high risk to the data subject's personality or fundamental rights**; risk driven by the
   nature, scope, circumstances and purposes — expressly including extensive processing of
-  sensitive data and systematic monitoring of extensive public areas. `[web search — verify]`
+  sensitive data and systematic monitoring of extensive public areas. `[official publication]` (fedlex.admin.ch read 2026-12-13)
 - **Art. 23:** where the DPIA shows a **high residual risk** despite the measures envisaged,
   the controller must obtain the **FDPIC's opinion** in advance — a genuine Art. 36 analog.
   **Art. 23(4) (the gate nuance):** a controller that has appointed a **data protection
   advisor** under Art. 10 and consulted that advisor **may refrain from consulting the
-  FDPIC**. `[web search — verify]` (Arts. 22, 23 and 23(4) confirmed 2026-08-04.)
+  FDPIC**. `[official publication]` (fedlex.admin.ch read 2026-12-13)
 - Regulator: **Federal Data Protection and Information Commissioner (FDPIC)**.
 
 ## 2. Why this regime is non-derivable in the builder
@@ -73,8 +73,11 @@ paragraph where they change the answer:
   `[web search — verify]` (corroborated 2026-11-21)
 - **Sanctions are personal:** fines (up to CHF 250,000) target the responsible **individual**,
   not the undertaking — worth a line in the executive summary; it changes who cares.
-- **Exemption:** a DPIA can be waived where a certified system/product is used or a code of
-  conduct approved by the FDPIC applies. UNVERIFIED.
+- **Exemption:** a private controller may dispense with a DPIA where it uses a system, product
+  or service certified under Art. 13 for the intended use, or complies with an Art. 11 code of
+  conduct that is based on a DPIA, provides protective measures and has been **submitted to**
+  the FDPIC — submission, not approval (Art. 22(5)); a private controller required by law to
+  process the data is exempt (Art. 22(4)). `[official publication]` (fedlex.admin.ch read 2026-12-13)
 
 ## 4. Regulator engagement
 
@@ -93,5 +96,5 @@ DPIA before the regulator by design on that branch.
 
 ## 6. Source notes
 
-- revFADP (2020, in force 2023-09-01) — fedlex.admin.ch (DE/FR/IT authentic; EN courtesy translation). `[web search — verify]`; **SR 235.1 and Arts. 22/23/23(4) confirmed 2026-08-04**; fetch for verbatim article text.
+- revFADP (2020, in force 2023-09-01) — fedlex.admin.ch (DE/FR/IT authentic; EN courtesy translation). `[official publication]`; **SR 235.1, the commencement date and Arts. 22/23/23(4) read at fedlex.admin.ch** (2026-12-13).
 - FDPIC DPIA guidance — edoeb.admin.ch. UNVERIFIED.
