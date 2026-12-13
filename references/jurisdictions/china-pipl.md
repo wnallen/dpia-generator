@@ -55,7 +55,7 @@ Run the Art. 55 list as a category screen. Practical notes:
   assessment obligation.
 - **Small-handler simplified regime (from 2026-09-01):** under the CAC + MPS Provisions on
   Simplified Measures for Personal Information Protection by Small-Scale Personal
-  Information Handlers (**CAC & MPS Order No. 25**, adopted 2026-07-22, published
+  Information Handlers (**CAC & MPS Order No. 25**, adopted 2026-06-26, signed 2026-07-22, published
   2026-07-24), handlers processing PI of **fewer than 100,000 individuals** may use a
   **simplified standardized PIPIA form** — the Provisions' annexed 《小型个人信息处理者个人
   信息保护影响评估表》 (PI protection impact assessment table), alongside a compliance-audit
@@ -132,9 +132,9 @@ the SCC route, filed**. Hard rules:
   effective **2026-03-01**), no longer pending.
 - **Tiered-administration overlay:** the small-handler simplified-PIPIA Provisions (§2 above;
   issued 2026-07-22, **effective 2026-09-01**) are the bottom tier; the top tier is the CAC's
-  **draft Provisions on PI Protection for Large-Scale PI Handlers (>10 million individuals)**,
+  **draft Provisions on PI Protection for Large-Scale PI Handlers (10 million or more individuals)**,
   published for comment 2026-08-07 (consultation closed 2026-09-07) — **still a draft as of
-  2026-11-21, do not assert**; watch status for handlers at that scale.
+  2026-12-13, do not assert**; watch status for handlers at that scale.
 - **Standards and lists since September 2026 (corroborated 2026-11-21):** **GB/T 47469-2026**
   (management guide for App personal-information processing on mobile terminals) effective
   2026-11-01; batches of national cybersecurity standards effective 2026-11-01 and

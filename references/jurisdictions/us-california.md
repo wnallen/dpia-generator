@@ -3,29 +3,29 @@
 **Regime code:** `us-ca` (standalone assessment module — Model B). The instrument is a **risk
 assessment** under the CCPA as amended by the CPRA, governed by the California Privacy
 Protection Agency's regulations approved by the Office of Administrative Law on
-**2025-09-23** and effective **2026-01-01**. Several regimes in this skill submit
+**2025-09-22** and effective **2026-01-01**. Several regimes in this skill submit
 assessments to the regulator (Vietnam, Kenya, Korea's public-institution PIA, India's SDF
 report); California's distinguishing feature is a **calendar-driven filing obligation** —
 the regulator does not merely demand on request, and summaries and attestations are
 submitted on a fixed schedule rather than on a processing or risk event (India's annual SDF
 report, not live until 2027-05-13, is the nearest analog).
 
-> **Sourcing status (2026-08-04; re-corroborated 2026-08-11):** cppa.ca.gov returns HTTP 403
-> to the fetch tool. Web-search corroboration passes **confirmed the risk-assessment article
+> **Sourcing status (2026-08-04; re-corroborated 2026-08-11):** the approved text at cppa.ca.gov
+> was read on 2026-12-13 (cppa.ca.gov, approved text read 2026-12-13). Web-search corroboration passes **confirmed the risk-assessment article
 > structure** — 11 CCR **Article 10, §§ 7150–7157 (§ 7150 when a risk assessment is required;
-> § 7152 risk-assessment requirements)** — plus the OAL approval (2025-09-23), effective date
+> § 7152 risk-assessment requirements)** — plus the OAL approval (2025-09-22), effective date
 > (2026-01-01), first filing deadline (2028-04-01), and the three-year review cycle; those
 > carry `[web search — verify]`. Additional mechanics corroborated 2026-08-11: **pre-existing
 > significant-risk activities must be assessed by 2027-12-31**, and **ADMT substantive
 > compliance begins 2027-01-01**. No litigation or injunction affecting the risk-assessment /
 > ADMT regulations was found as of 2026-08-11 — the regs are operative as written. The
-> **enumerated content list below is still descriptive**: corroborated in outline, not read
-> verbatim. Fetch the regulations before citing a sub-paragraph.
+> enumerated content list below summarises § 7152(a), which was read on 2026-12-13; quote
+> § 7152(a) itself before citing a sub-paragraph.
 
 ## 1. Instrument and statute
 
-- Cal. Civ. Code § 1798.185(a)(15) (CPRA rulemaking mandate for risk assessments and
-  cybersecurity audits). `[model knowledge — verify]`
+- Cal. Civ. Code § 1798.185(a)(14) (CPRA rulemaking mandate for cybersecurity audits (A) and
+  risk assessments (B); § 1798.185(a)(15) is the ADMT access and opt-out mandate). `[model knowledge — verify]`
 - CPPA regulations, risk-assessment article — **11 CCR Article 10, §§ 7150 (trigger) and 7152
   (content)**, plus the ADMT article; finalized September 2025. `[web search — verify]`
 - Regulator: the **California Privacy Protection Agency**; the California AG retains parallel
@@ -87,14 +87,14 @@ negative-impacts framing, and the executive go/no-go statement.
 - **Filing:** the first submission to the CPPA is due **2028-04-01**, covering assessments
   conducted in 2026–2027; annually thereafter. What is filed is an **attestation plus summary
   information**, not the full assessment; the full assessment must be produced to the CPPA or
-  AG **on request**. `[web search — verify]`
+  AG **on request**. `[official publication]` (cppa.ca.gov, approved text read 2026-12-13)
 - **Timing:** assessment before initiating the triggering processing; **review and update at
   least every three years** or upon material change. `[web search — verify]`
 - **Retention:** as long as the processing continues plus a prescribed tail (recalled five
   years — verify).
 - **Interoperability:** an assessment prepared for another law (a GDPR DPIA, a Colorado DPA)
   may satisfy the CCPA requirement if it meets the regs' content requirements — in practice,
-  add the compliance map and the California-specific elements. `[model knowledge — verify]`
+  add the compliance map and the California-specific elements. `[official publication]` (cppa.ca.gov, approved text read 2026-12-13)
 
 Manifest conclusion key: `regulatorConclusions["us-ca"].assessmentRequired`.
 
@@ -142,16 +142,16 @@ Also signed: SB 813 / AB 1405 (independent AI-auditing framework, 2026-09-09).
 
 **CPPA (Oct–Nov 2026):** at its 5–6 November board meeting the agency voted to open formal
 rulemaking on opt-out-preference-signal amendments touching §§ 7025, 7026, 7060, 7102, 7122,
-7124, **7157**, 7221 and 7222 (45-day comment period) — check the § 7157 submission text for
-conforming changes once the notice posts; no change to §§ 7150–7156 content. Enforcement
+7124, **7157**, 7221 and 7222 (notice published 2026-12-04, comments to 2027-01-20, 5 p.m. PT;
+the § 7157 edits are clarity revisions); no change to §§ 7150–7156 content. Enforcement
 decisions (all on ad-tech sharing and ignored opt-out signals): Tractor Supply $1.35M (Sept);
 FedEx $2.975M (6 Nov); Hertz $1.55M and Filson $218k (17 Nov); Polaris $911k (Nov).
 `[web search — verify]`
 
 ## 7. Source notes
 
-- CPPA final regulations text and OAL approval — cppa.ca.gov. UNVERIFIED; capture the article
-  and section numbers on first fetch (risk assessments; ADMT; cybersecurity audits are a
-  separate article with separate phase-in).
+- CPPA final regulations text and OAL approval — cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf:
+  Art. 9 cybersecurity audits, Art. 10 §§ 7150–7157 risk assessments, Art. 11 ADMT (§ 7200 ff.);
+  OAL approval 2025-09-22 (cppa.ca.gov, approved text read 2026-12-13).
 - CPPA announcement of 2025-09-23 approval — cppa.ca.gov/announcements. `[web search — verify]`
 - Cal. Civ. Code §§ 1798.100 et seq. — leginfo.legislature.ca.gov. UNVERIFIED.

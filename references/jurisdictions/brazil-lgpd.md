@@ -10,7 +10,7 @@ fact that the detailed regulation is **still pending**.
 > guidance on RIPDs is a preliminary FAQ webpage (April 2023) and the dedicated RIPD
 > regulation remains on the ANPD's regulatory agenda, unfinalized. `[web search — verify]`
 > When the regulation lands, this module's trigger and content sections must be rebuilt from
-> it. Primary-source fetches of gov.br/planalto return HTTP 403 to the fetch tool. A web-search
+> it. planalto.gov.br and gov.br/anpd returned text on 2026-12-13. A web-search
 > corroboration pass on 2026-08-04 **confirmed Arts. 5(XVII) and 38 and the Art. 38 minimum
 > content** (now `[web search — verify]`) and **corrected a resolution attribution** — see §2.
 > Remaining pinpoints stay descriptive until fetched.
@@ -39,15 +39,17 @@ threshold; the operative reality is twofold:
    verification pass, refined 2026-11-21:** Resolução CD/ANPD **nº 2, de 27 de janeiro de
    2022** is the **small-agents** regulation (agentes de tratamento de pequeno porte) — an
    earlier draft of this module cited it as a binding general high-risk list, which it is
-   not. Its **Art. 4 does define "tratamento de alto risco"** — a "large-scale" factor
-   combined with a "significant-harm" factor (emerging technologies; surveillance of publicly
-   accessible areas; decisions affecting rights; sensitive data; vulnerable subjects including
-   children and the elderly) — but **for the purposes of that regime** (a small agent carrying
+   not. Its **Art. 4 does define "tratamento de alto risco"** — at least one general
+   criterion (large-scale processing, or processing that may significantly affect data
+   subjects' interests and fundamental rights) combined with at least one specific criterion
+   (emerging or innovative technologies; surveillance or control of publicly accessible areas;
+   decisions based solely on automated processing, including profiling; sensitive data or data
+   of children, adolescents and the elderly) — but **for the purposes of that regime** (a small agent carrying
    out high-risk processing loses the simplified treatment). The ANPD reuses the same criteria
    as **expressly non-exhaustive guidance** generally, so cite Res. 2/2022 Art. 4 as the source
    of the criteria and the FAQ as the guidance applying them, never as a closed statutory list.
-   The board **rejected the draft orientation guide on high-risk processing (~2026-09-24,
-   Voto nº 11/2025/DIR-MW/CD)** as over-complex and routed the high-risk analysis into the
+   The board **rejected the draft orientation guide on high-risk processing (2026-09-21,
+   Voto nº 11/2025/DIR-MW/GABDIR1/CD; Circuito Deliberativo nº 25/2026)** as over-complex and routed the high-risk analysis into the
    pending RIPD regulation. `[web search — verify]`
 2. **The ANPD can demand it** — the RIPD is producible on regulatory order regardless of any
    self-assessment.
@@ -91,7 +93,7 @@ spine**; nothing in it is surplus for Brazil. Additions:
   regulator-engagement row reads *"RIPD maintained; producible to the ANPD on demand
   (Art. 38); no filing, no consultation."*
 - **Sanctions context:** LGPD fines reach 2% of Brazil-sourced revenue capped at R$50M per
-  infraction, plus publicization and processing bans. UNVERIFIED.
+  infraction, plus publicization and processing bans. `[official publication]` (planalto.gov.br, read 2026-12-13)
 
 ## 5. Where the conclusion could materially differ
 
@@ -112,9 +114,9 @@ delivery may be expected on an ANPD demand; record translation status.
 
 ## 7. Source notes
 
-- Lei nº 13.709/2018 — planalto.gov.br. UNVERIFIED; stable statutory identifier, capture URL on first fetch.
+- Lei nº 13.709/2018 — planalto.gov.br. `[official publication]` (planalto.gov.br, read 2026-12-13); stable statutory identifier, capture URL on first fetch.
 - ANPD RIPD FAQ page (April 2023) — gov.br/anpd. UNVERIFIED; preliminary, superseded when the RIPD regulation lands. **Status re-checked 2026-11-21: the RIPD regulation is still on the ANPD's regulatory agenda, unfinalized — the volatility banner stands.** The "high risk and large scale" guide once reported pending board approval was rejected by the board in September 2026 (see the 2026-11-21 note below).
 - Resolução CD/ANPD nº 2, de 27 de janeiro de 2022 — **small agents (agentes de pequeno porte)**; its Art. 4 high-risk definition is reused by the ANPD as guidance, `[web search — verify]` (confirmed 2026-08-04; characterisation refined 2026-11-21 — see §2).
 - **Resolução CD/ANPD nº 19, de 23 de agosto de 2024** — the international-transfer regulation and Brazilian SCCs. `[web search — verify]` (number/date confirmed 2026-08-11 against the gov.br listing surfaced by search; the earlier "unconfirmed" flag is resolved). Official page: `gov.br/anpd/.../resolucao-cd-anpd-no-19-de-23-de-agosto-de-2024`.
 - 2025–2026 watch items (`[web search — verify]`, corroborated 2026-08-11): Resoluções CD/ANPD nº 30 e 31/2025 (December 2025 — regulatory-agenda update and the 2026–2027 inspection priority themes: data-subject rights incl. biometrics, children/ECA Digital, public sector, AI); the **ECA Digital** children's statute with an ANPD enforcement role and the ANPD's preliminary guide on age-assurance mechanisms (2026-03-20). Flag on any Brazil-scope DPIA touching children or AI.
-- 2026-09-12 additions, resolved 2026-11-21 (`[web search — verify]`): the high-risk orientation guide the 2026-09-12 pass expected **will not issue** — the Conselho Diretor declined to approve the draft (~2026-09-24, Voto nº 11/2025/DIR-MW/CD) and folded high-risk criteria into the pending **RIPD regulation (Tema 2 of the 2025–2026 Regulatory Agenda), still in elaboration; no RIPD resolution published**. The tomada de subsídios recorded on 2026-09-12 could not be re-found; what did run was **Tomada de Subsídios 04/2026 on the 2027–2028 Regulatory Agenda** (2026-09-01 → 2026-10-16). Nothing new on transfers (Res. 19/2024), DPOs, incidents or AI. **PL 2338/2023** (the AI bill): Senate-passed 2024-12-10; the Chamber special committee was still **awaiting the rapporteur's parecer as of 2026-11-07**, with the government seeking a vote by December 2026 and no date set. A bill, not law; a one-line watch item for AI-scope DPIAs, never a citation.
+- 2026-09-12 additions, resolved 2026-11-21 (`[web search — verify]`): the high-risk orientation guide the 2026-09-12 pass expected **will not issue** — the Conselho Diretor declined to approve the draft (2026-09-21, Voto nº 11/2025/DIR-MW/GABDIR1/CD; Circuito Deliberativo nº 25/2026) and folded high-risk criteria into the pending **RIPD regulation (Tema 2 of the 2025–2026 Regulatory Agenda), still in elaboration; no RIPD resolution published**. The tomada de subsídios recorded on 2026-09-12 could not be re-found; what did run was **Tomada de Subsídios 04/2026 on the 2027–2028 Regulatory Agenda** (2026-09-01 → 2026-10-16). Nothing new on transfers (Res. 19/2024), DPOs, incidents or AI. **PL 2338/2023** (the AI bill): Senate-passed 2024-12-10; the Chamber special committee was still **awaiting the rapporteur's parecer as of 2026-11-07**, with the government seeking a vote by December 2026 and no date set. A bill, not law; a one-line watch item for AI-scope DPIAs, never a citation.

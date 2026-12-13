@@ -1,7 +1,9 @@
 # Australia Privacy Act — Privacy Impact Assessments
 
 **Regime code:** `au-privacy` (overlay — Model A, thin). Australia has **no general
-private-sector PIA mandate**; the mandatory instrument exists for Commonwealth agencies, and
+private-sector PIA mandate**; the mandatory instrument exists for Commonwealth agencies (and, once the Privacy (Children's
+Online Privacy) Code 2026 commences 12 months after its 10 December 2026 registration, for
+child-accessible online services), and
 the private-sector expectation is OAIC guidance plus an accelerating reform program that has
 already changed the ADM and litigation landscape.
 
@@ -12,8 +14,13 @@ already changed the ADM and litigation landscape.
 
 - **Commonwealth agencies:** the Privacy (Australian Government Agencies — Governance) APP
   Code 2017 (recalled s. 12) requires a written PIA for all **high privacy risk projects**,
-  with a published PIA register. Mandatory, but only for agencies. UNVERIFIED.
-- **Private sector (APP entities):** no PIA obligation; the OAIC's **Guide to undertaking
+  with a published PIA register. Mandatory, but only for agencies. `[official publication]`
+  (legislation.gov.au, agencies APP Code read 2026-12-13)
+- **Private sector (APP entities):** no general PIA obligation — but once the Privacy
+  (Children's Online Privacy) Code 2026 is in force, an APP entity providing a social media,
+  relevant electronic or designated internet service must conduct a PIA before a new service
+  or activity likely to be accessed by children is made available, and keep a public register
+  of the PIAs it conducts under section 44 of the Code; otherwise, the OAIC's **Guide to undertaking
   privacy impact assessments** is the methodology the regulator expects to see for
   high-risk projects, and APP 1's open-and-transparent-management obligation is the hook
   enforcement uses. UNVERIFIED.
@@ -37,10 +44,12 @@ that the PIA is the prudential accountability record.
   "arranged for" to cover vendor-operated programs and human-reviewed outputs, with no duty
   to disclose trade secrets. `[web search — verify]` (corroborated 2026-11-21; OAIC PDF
   `APP-Guidelines-APP-1-...-September-2026-v2.pdf`)
-- **Children's Online Privacy Code** — OAIC must register by **2026-12-10**; the OAIC's
-  **exposure draft** was consulted on to 2026-06-05; **not yet registered as of 2026-11-21**
-  (commencement will be set in the Code and may post-date registration); child-directed
-  services get a placeholder row until the code is registered. `[web search — verify]`
+- **Children's Online Privacy Code** — the **Privacy (Children's Online Privacy) Code 2026**
+  (F2026L01709), dated 8 December 2026, was **registered on 10 December 2026**; the OAIC's
+  **exposure draft** was consulted on to 2026-06-05. It commences the day after the end of the
+  period of 12 months beginning on registration — registered, not yet in force. Once in force
+  it adds a mandatory pre-launch PIA and a public PIA register for child-accessible services
+  (private-sector bullet above). `[web search — verify]`
   (corroborated 2026-08-11; re-checked 2026-11-21)
 - **OAIC, *Facial Recognition Technology: a guide to assessing the privacy risks* (July
   2026)** — the regulator's own FRT risk method; cite for any Australia-scope biometric
@@ -74,5 +83,5 @@ practice for candid analysis.
 
 ## 5. Source notes
 
-- Privacy Act 1988 + POLA Act 2024 — legislation.gov.au. UNVERIFIED.
+- Privacy Act 1988 + POLA Act 2024 — legislation.gov.au. `[official publication]` (legislation.gov.au, POLA Act read 2026-12-13)
 - OAIC, Guide to undertaking privacy impact assessments; agency APP Code — oaic.gov.au. UNVERIFIED.

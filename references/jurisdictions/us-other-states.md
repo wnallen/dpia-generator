@@ -68,7 +68,7 @@ rules; the states here have statutes but (as of build) no equivalent rulemaking.
 ## 1a. Applicability thresholds — screen these before the trigger test
 
 An assessment duty attaches only where the state's law applies to the controller at all, and
-the thresholds vary enough to change the answer (a 7× spread on the consumer-count prong).
+the thresholds vary enough to change the answer (well over a 7× spread; Delaware drops to 10,000 from 2027-01-01).
 Compact screen for the roster states; every row `[model knowledge — verify]` except where
 tagged `[web search — verify]` from the 2026-08-31 pass. Verify the statute before declaring
 a close-call state applicable — and treat near-threshold counts (within ~5%) as
@@ -81,7 +81,7 @@ applicability-likely, since compliance lead time runs ahead of the count.
 | Texas | **No numeric threshold** — conducts business in TX or targets TX residents, processes or sells PD, and is not an SBA small business (small businesses still need consent to sell sensitive data) `[web search — verify]` | — |
 | Oregon | 100k (excl. payment-transaction data) | 25k + ≥25% revenue from sale |
 | Montana | 25k (lowered from 50k, eff. 2025-10-01) `[web search — verify]` | 15k + >25% revenue from sale `[web search — verify]` |
-| Delaware | 35k | 10k + >20% revenue from sale |
+| Delaware | 35k → **10,000 from 2027-01-01** (House Bill No. 380) | 10k → **5,000** + >20% revenue from sale (from 2027-01-01); **assessment duty (§ 12D-108) only at not less than 100,000 consumers, 50,000 from 2027-01-01** |
 | New Hampshire | 35k | 10k + >25% revenue from sale |
 | New Jersey | 100k | 25k + **any** revenue from sale |
 | Minnesota | 100k | 25k + >25% revenue from sale |
@@ -130,7 +130,7 @@ Do not produce fifty state limbs. Method:
 
 1. Identify which states' thresholds the controller actually meets — run the §1a threshold
    screen (Texas and Nebraska apply with no numeric threshold at all; the consumer-count
-   prong elsewhere spans 25k–175k), and name the no-assessment outliers (Utah, Iowa) in the
+   prong elsewhere spans 25k–175k, and Delaware's drops to 10,000 from 2027-01-01), and name the no-assessment outliers (Utah, Iowa) in the
    applicable-regimes table where their residents are in scope.
 2. Run the trigger screen once on the enumerated-activity pattern; note any state-specific
    deviation only if it changes the answer.
@@ -160,6 +160,7 @@ amendment, in force 2026-01-01 — the IDHR's proposed notice rules were withdra
 **New York RAISE Act** (effective 2027-01-01, frontier developers only); **California SB
 947** (employer ADS, effective 2027-07-01 — see `us-california.md` §6a) and the CPPA ADMT
 regulations (compliance from 2027-01-01); **Colorado's ADMT Act** (effective 2027-01-01 —
-see `us-colorado.md`). Connecticut's profiling impact assessment (processing created on or
-after 2026-08-01) is the one state-law *assessment* duty in this group and is carried in
+see `us-colorado.md`). Connecticut's (processing created on or after 2026-08-01) and Delaware's
+(§ 12D-108(a)(2), from 2027-01-01, HB 380) profiling impact assessments are the state-law
+*assessment* duties in this group and is carried in
 the roster note above.

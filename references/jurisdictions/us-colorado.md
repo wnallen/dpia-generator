@@ -76,18 +76,20 @@ the GDPR spine (verify the exact sub-paragraph enumeration before citing it):
 | Approver, review dates, version | accountability | — |
 
 Part 9 adds profiling-specific content (training data, logic, outputs, human involvement,
-fairness/disparate-impact evaluation) for assessments triggered by profiling. `[model knowledge — verify]`
+fairness/disparate-impact evaluation) for assessments triggered by profiling. `[official publication]` (sos.state.co.us, CPA rules read 2026-12-13)
 
 **Colorado AI Act — do not cite it (status corroborated 2026-08-11).** SB 24-205 (the
 "Colorado AI Act", with its own AI impact-assessment duty) **never took effect**: its start
 date was delayed to 2026-06-30 (special session, Aug 2025), enforcement was then suspended by
 the federal district court in the xAI litigation (2026-04-27, DOJ intervening), and the Act
-was **repealed by SB 26-189, signed 2026-05-14**, before commencement. Its replacement, the
+was **repealed and re-enacted (part 17) by SB 26-189, signed 2026-05-14, effective 2027-01-01**, before commencement. Its replacement, the
 Colorado **Automated Decision-Making Technology Act** (effective 2027-01-01), is a
 transparency/disclosure regime with **no impact-assessment obligation** (disclosure, notice,
 correction and appeal; AG-only enforcement). The AG's implementing **ADMT and conversational-AI
 rules (4 CCR 904-6)** — proposed 2026-08-11, revised 2026-10-06, hearing 2026-10-26 — were
-**not yet adopted as of 2026-11-21**; they must be in place by 2027-01-01, and nothing in the
+**adopted 2026-11-19**; the AG's formal opinion was pending and the rules were not yet filed
+with the Secretary of State (not on its rule list on 2026-12-13); they become final twenty
+days after publication, with no effective date yet set, and nothing in the
 drafts adds an assessment duty. The CPA's Rule 8 data protection assessment duty is unchanged
 and remains the only Colorado assessment instrument. `[web search — verify]` (signing date
 corroborated 2026-09-12; replacement regime and rulemaking status 2026-11-21).
@@ -100,11 +102,11 @@ inventory; explicit balancing verdict) usually need their own short subsections.
 ## 4. Regulator engagement, timing, retention
 
 - **Production:** the controller must make the assessment available to the AG **within 30 days
-  of request**. There is no filing, no consultation, no approval. `[model knowledge — verify]`
+  of request**. There is no filing, no consultation, no approval. `[official publication]` (sos.state.co.us, CPA rules read 2026-12-13)
 - **Timing:** conducted **before** initiating the heightened-risk processing; reviewed and
   updated through the activity's lifecycle.
 - **Retention:** for the duration of the processing plus at least **three years** after it
-  concludes, in electronic transferable form. `[model knowledge — verify]`
+  concludes, in electronic transferable form. `[official publication]` (sos.state.co.us, CPA rules read 2026-12-13)
 - **Interoperability:** an assessment conducted for another jurisdiction's law (an Article 35
   DPIA) satisfies the CPA if **reasonably similar in scope and effect**; in practice, a GDPR
   DPIA plus the Colorado compliance map and the two delta subsections above. `[model knowledge — verify]`
@@ -140,6 +142,6 @@ Colorado-triggered assessment:
 
 ## 7. Source notes
 
-- C.R.S. § 6-1-1309 — Colorado General Assembly / official statute publisher. UNVERIFIED; capture URL and subsection enumeration on first fetch.
+- C.R.S. § 6-1-1309 — § 6-1-1309(1)–(6) read in the SB 21-190 signed act (leg.colorado.gov, read 2026-12-13); the consolidated statute PDF was refused, so check later amendments before citing a sub-paragraph.
 - 4 CCR 904-3 Rules, Parts 8–9 — Colorado Secretary of State / AG. UNVERIFIED; the Rule 8.04 element list above must be checked against the adopted text before any sub-paragraph is cited. **The rules were amended in October 2025** to implement SB 24-041 and SB 25-276 (willful-disregard standard, system design features, "revealing" geolocation) — cite the amended set, not the original 2023 rules. `[web search — verify]` (corroborated 2026-09-12; redline at coag.gov's CPA rulemaking page).
 - Colorado AG shopping-list guidance and enforcement announcements — coag.gov. UNVERIFIED.
