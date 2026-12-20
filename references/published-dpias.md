@@ -1,22 +1,27 @@
 # Published DPIAs and DPA Decisions — Reference Catalog
 
-Consult this catalog in Step 1 before web-searching for analogs. **Read the index below first, then only the section it points to** — the full entries run to ~7k tokens and most runs need one section. Entries are verified as live except where one carries its own `[web search — verify]` or UNVERIFIED flag — those were surfaced by search from an environment that could not fetch them, and must be fetched (and the flag removed) before being cited in a DPIA. Where the analog fits the processing under assessment, prefer the analog to a fresh web search; where it does not, web-search for closer fits and add good finds back to this file over time (format: what it is, URL, what it's good for, what it isn't).
+Consult this catalog in Step 1 before web-searching for analogs. **Where the index names a card, read the card first** (`references/analogs/` — the source already distilled to risks, controls, outcome wording and criticisms, with pinpoints; rules for citing it are in that directory's `README.md`). **Read the index below first, then only the section it points to** — the full entries run to ~7k tokens and most runs need one section. Entries are verified as live except where one carries its own `[web search — verify]` or UNVERIFIED flag — those were surfaced by search from an environment that could not fetch them, and must be fetched (and the flag removed) before being cited in a DPIA. Where the analog fits the processing under assessment, prefer the analog to a fresh web search; where it does not, web-search for closer fits and add good finds back to this file over time (format: what it is, URL, what it's good for, what it isn't).
 
 ## Index — functional classification → section
 
-| Processing looks like | Read the section | Anchor entries |
-|---|---|---|
-| Any DPIA (methodology, scales, triggering, TIA method) | Cross-Cutting Primary Sources | CNIL PIA guides; WP248rev01; EDPB harmonised template; ICO hub; EDPB Rec. 01/2020; CNIL TIA guide |
-| Live facial recognition, biometric matching, watchlists | Sector: Live Facial Recognition | Met Police RFR DPIA; ICO LFR case study and 2019/2021 opinions |
-| Workplace biometrics (T&A, access control) | Sector: Workplace Biometric | CNIL Model Regulation 2019; ICO v Serco (2024); AEPD 2023 |
-| AI in hiring, performance, workforce management | Sector: AI-Powered HR | ICO AI-in-HR expectation; EU AI Act Annex III; WP251rev01 |
-| Non-EU SaaS vendor or sub-processor; any transfer | Sector: EU-to-US Transfer | Schrems II; DPF live list; EDPB Opinion 5/2023 |
-| SaaS / cloud / productivity-suite / AI-assistant adoption | Sector: Enterprise SaaS | SURF Copilot DPIA (+ update); SURF Zoom DPIAs; SLM Rijk Microsoft/Google DPIAs |
-| Health apps, health data platforms, secondary use | Sector: Health | NHS COVID-19 App; NHS FDP overarching DPIA; COVID Data Store; HSE Tracker |
-| Public sector, vulnerable populations, police databases | Sector: Public-Sector | Home Office Migrant Help; NPCC PND v8; Met VHA; SPA DESC; gov.scot DPIAs |
-| Services likely accessed by children | Sector: Children's Online Services | ICO sample DPIAs: online retail, mobile game, connected toy |
-| Any non-EU regime in scope (`ca-qc`, `us-co`, `us-ca`, `us-state`, `br-lgpd`, `cn-pipl`, `in-dpdp`, `sg-pdpa`, `my-pdpa`, `id-pdp`, `au-privacy`, `kr-pipa`, `ke-dpa`, `vn-pdpl`, `ch-fadp`) | Non-EU Regulator Guidance | the regulator's own guide, rules or forms, one subsection per regime |
-| Nothing above fits | Discovery Corpora | EDPB Art. 60 register; Art. 65 decisions; BCR register; GDPRhub (find-only); WhatDoTheyKnow; Canadian and Australian PIA registers; NZ COVID Tracer PIAs |
+| Processing looks like | Card (`references/analogs/`) | Read the section | Anchor entries |
+|---|---|---|---|
+| Any DPIA (methodology, scales, triggering, TIA method) | — | Cross-Cutting Primary Sources | CNIL PIA guides; WP248rev01; EDPB harmonised template; ICO hub; EDPB Rec. 01/2020; CNIL TIA guide |
+| Live facial recognition, biometric matching, watchlists | — | Sector: Live Facial Recognition | Met Police RFR DPIA; ICO LFR case study and 2019/2021 opinions |
+| Workplace biometrics (T&A, access control) | `workplace-biometrics.md` | Sector: Workplace Biometric | CNIL Model Regulation 2019; ICO v Serco (2024); AEPD 2023 |
+| AI in hiring, performance, workforce management | — | Sector: AI-Powered HR | ICO AI-in-HR expectation; EU AI Act Annex III; WP251rev01 |
+| Non-EU SaaS vendor or sub-processor; any transfer | `saas-vendor.md` (transfer section) | Sector: EU-to-US Transfer | Schrems II; DPF live list; EDPB Opinion 5/2023 |
+| SaaS / cloud / productivity-suite / AI-assistant adoption | `ai-assistant.md`; `saas-vendor.md` | Sector: Enterprise SaaS | SURF Copilot DPIA (+ update); SURF Zoom DPIAs; SLM Rijk Microsoft/Google DPIAs |
+| Employee monitoring without biometrics (activity, device, productivity) | `employee-monitoring.md` | Sector: Employee Monitoring | WP29 Opinion 2/2017; ICO Monitoring workers; CNIL SAN-2023-021 |
+| CCTV, video surveillance, smart cameras | `cctv.md` | Sector: CCTV | EDPB Guidelines 3/2019 |
+| Marketing personalisation, customer profiling, ad targeting | `marketing-profiling.md` | Sector: Marketing and Profiling | EDPB Guidelines 8/2020; CNIL SAN-2023-009 |
+| Customer-facing generative-AI chatbot or LLM feature | `genai-chatbot.md` | Sector: Generative-AI Services | EDPB ChatGPT Taskforce report; EDPB Opinion 28/2024 |
+| Automated credit, fraud or eligibility scoring | `credit-scoring.md` | Sector: Automated Scoring | CJEU C-634/21; C-203/22 |
+| Health apps, health data platforms, secondary use | — | Sector: Health | NHS COVID-19 App; NHS FDP overarching DPIA; COVID Data Store; HSE Tracker |
+| Public sector, vulnerable populations, police databases | — | Sector: Public-Sector | Home Office Migrant Help; NPCC PND v8; Met VHA; SPA DESC; gov.scot DPIAs |
+| Services likely accessed by children | — | Sector: Children's Online Services | ICO sample DPIAs: online retail, mobile game, connected toy |
+| Any non-EU regime in scope (`ca-qc`, `us-co`, `us-ca`, `us-state`, `br-lgpd`, `cn-pipl`, `in-dpdp`, `sg-pdpa`, `my-pdpa`, `id-pdp`, `au-privacy`, `kr-pipa`, `ke-dpa`, `vn-pdpl`, `ch-fadp`) | — | Non-EU Regulator Guidance | the regulator's own guide, rules or forms, one subsection per regime |
+| Nothing above fits | — | Discovery Corpora | EDPB Art. 60 register; Art. 65 decisions; BCR register; GDPRhub (find-only); WhatDoTheyKnow; Canadian and Australian PIA registers; NZ COVID Tracer PIAs |
 
 ---
 
@@ -90,8 +95,8 @@ Best for: shorter, didactic worked examples of LFR DPIA reasoning, useful for ad
 
 ### Workplace Biometric Time-and-Attendance / Access Control
 
-**CNIL Model Regulation on Biometric Workplace Access Control (2019)**
-The CNIL's binding rules under French law on employee biometric data for access control. The Model Regulation: (1) lists the exhaustive types of biometric data that can be collected; (2) defines retention periods; (3) specifies mandatory technical and organizational measures; and (4) requires a DPIA, updated at least every three years.
+**CNIL Model Regulation on Biometric Workplace Access Control (2019)** `[regulator site]` — card: `references/analogs/workplace-biometrics.md` (délibération 2019-001, fetched and read 2026-12-20)
+The CNIL's binding rules under French law on employee biometric data for access control. The Model Regulation: (1) limits the purposes to access control and the data to a closed list (it requires the choice of biometric type to be justified, and prohibits biometrics needing a biological sample); (2) defines retention periods; (3) specifies mandatory technical and organizational measures; and (4) requires a DPIA, updated at least every three years.
 
 Why it matters even for non-French controllers: the CNIL was the first DPA to articulate the now-prevailing EU view that employee consent for workplace biometrics is generally not freely given, and that justification must rest on a specific high-security context with demonstrated inadequacy of less intrusive means. The CNIL methodology has been followed (more restrictively) by AEPD (Spain), GPDP (Italy), APDD (Belgium), and now the ICO.
 
@@ -109,6 +114,8 @@ Best for: UK-deployed biometric T&A, biometric employee monitoring; the case is 
 ### AI-Powered HR / Recruitment / Employee Screening
 
 There is no single canonical published DPIA for AI hiring (most are confidential), but the regulatory landscape is well-documented:
+
+**ICO, "AI tools in recruitment" audit outcomes report (November 2024)** `[web search — verify]` — the ICO's consensual audits of AI recruitment-tool providers, with recommendations and questions for employers procuring such tools; located on ico.org.uk by search on 2026-12-20 (https://ico.org.uk/action-weve-taken/audits-and-overview-reports/2024/11/ai-tools-used-in-recruitment/) but **not read — ico.org.uk refused every automated fetch**, which is why this sector has no card. Open it in a browser and cite it directly.
 
 **ICO guidance on AI and HR processing** — ICO has stated that employers were either not completing DPIAs before deploying AI hiring tools, or producing DPIAs that did not cover minimum requirements. Treat this as the ICO's stated expectation: AI in hiring requires a complete DPIA addressing automated decision-making, bias, transparency, and human review.
 
@@ -138,20 +145,68 @@ Best for: any DPIA involving a non-EU SaaS vendor, cloud provider, or sub-proces
 
 ### Enterprise SaaS / Cloud Vendor Adoption (the most common real-world DPIA scenario)
 
-The Dutch government (SLM Rijk, the central vendor-management office in the Ministry of Justice and Security) and SURF (the Dutch research-and-education ICT cooperative) commission full professional DPIAs from Privacy Company on the major SaaS/cloud vendors, negotiate remediations with the vendor, and **publish the complete DPIAs in English**. This is the closest thing that exists to a public corpus of "controller adopts Vendor X" DPIAs — the scenario most user requests to this skill will resemble. Entries below were surfaced by web search 2026-08-10; the build environment could not fetch them directly (egress proxy), so treat each as `[web search — verify]` until fetched on a live run.
+The Dutch government (SLM Rijk, the central vendor-management office in the Ministry of Justice and Security) and SURF (the Dutch research-and-education ICT cooperative) commission full professional DPIAs from Privacy Company on the major SaaS/cloud vendors, negotiate remediations with the vendor, and **publish the complete DPIAs in English**. This is the closest thing that exists to a public corpus of "controller adopts Vendor X" DPIAs — the scenario most user requests to this skill will resemble. Entries below were surfaced by web search 2026-08-10; the two SURF entries that name a card were fetched and read 2026-12-20, and the rest remain `[web search — verify]` until fetched on a live run.
 
-**SURF / Privacy Company DPIA on Microsoft 365 Copilot (December 2024; update DPIA since published)**
-URL: https://www.surf.nl/files/2024-12/20241218-dpia-microsoft-365-copilot.pdf
-A full DPIA on a generative-AI assistant embedded in a productivity suite — the single best analog for any "we want to roll out an AI copilot/assistant" DPIA. SURF's accompanying position (risks remained "orange" despite Microsoft improvements) models honest residual-risk scoring: https://www.surf.nl/en/news/privacy-risks-microsoft-365-copilot-remain-orange-despite-improvements — **but do not cite the December 2024 residual posture ("4 high risks") without checking which assessment is current: SURF has published an update DPIA (risks reported lowered to 2 medium/"orange") at https://vendorcompliance.surf.nl/en/update-dpia-microsoft-365-copilot/** `[web search — verify]` (noted 2026-09-12). The pair now models the same negotiation arc as the Zoom entry below.
+**SURF / Privacy Company DPIA on Microsoft 365 Copilot for Education (v1.5, 25 November 2025; first public version December 2024)** `[publisher site]` — card: `references/analogs/ai-assistant.md`
+URL: https://www.surf.nl/files/2024-12/20241218-dpia-microsoft-365-copilot.pdf (fetched and read 2026-12-20: the 2024 filename now serves the updated v1.5).
+A full DPIA on a generative-AI assistant embedded in a productivity suite — the single best analog for any "we want to roll out an AI copilot/assistant" DPIA. **Version matters:** December 2024 found 4 high and 7 low risks and advised against use; v1.3–1.5 find 2 medium and 9 low; SURF's news page of 27 May 2026 (https://www.surf.nl/en/news/privacy-risks-microsoft-365-copilot-remain-orange-despite-improvements) reports a second update — both medium risks stand, a tenth low risk added, no further follow-up — whose document was not read. Cite the version relied on; never cite the December 2024 "4 high risks" as the current position. The interim page at https://vendorcompliance.surf.nl/en/update-dpia-microsoft-365-copilot/ (April and June 2025 entries) is superseded.
 
-**SURF / Privacy Company DPIA on Zoom (public versions: Feb 2022, updated April 2024)**
+**SURF / Privacy Company DPIA on Zoom (public versions: Feb 2022, updated April 2024)** — card: `references/analogs/saas-vendor.md` (the April 2024 update, v1.8, fetched and read 2026-12-20, `[publisher site]`; the 2022 version was not re-read)
 URLs: https://www.surf.nl/files/2022-03/dpia-zoom-25-february-2022_0.pdf and https://www.surf.nl/files/2024-04/20240403-final-public-version-updated-zoom-dpia.pdf
-The pair is more valuable than either alone: the 2020/2021 assessment found 9 high risks; the 2022 and 2024 updates show the risks being negotiated down to zero through contractual and technical measures. A worked example of the inherent → residual → post-mitigation arc this skill's Step 3 item 9 encodes.
+The pair is more valuable than either alone: the May 2021 assessment found nine high and three low risks; February 2022 found six low; the April 2024 update finds five low, all conditional on the customer's own measures — the risks were negotiated down through contractual and technical measures, not to zero. A worked example of the inherent → residual → post-mitigation arc this skill's Step 3 item 9 encodes.
 
 **SLM Rijk DPIAs on Microsoft Office 365 / Teams / OneDrive / SharePoint** — published via open.overheid.nl and the Privacy Company blog (index of public DPIAs and follow-ups): https://www.privacycompany.eu/blog/new-dpia-for-the-dutch-government-and-universities-on-microsoft-teams-onedrive-and-sharepoint-online ; example full text: https://open.overheid.nl/documenten/ronl-aba85735-5a7a-4a8c-9c7a-7755d6bef118/pdf
 The Google Workspace and Google Cloud DPIAs/DTIAs followed the same publish-and-remediate pattern (announcements: https://workspace.google.com/blog/identity-and-security/eu-public-sector-dutch-approval-and-new-capabilities).
 
 Best for: any SaaS, cloud, videoconferencing, productivity-suite, or embedded-AI-assistant adoption DPIA; diagnostic-telemetry risk analysis; vendor-negotiation mitigations (contractual controls with named vendor commitments); the DTIA (transfer) companion pattern.
+
+### Employee Monitoring without Biometrics
+
+Card: `references/analogs/employee-monitoring.md`.
+
+**WP29 Opinion 2/2017 on data processing at work (WP249)** `[regulator site]` — https://ec.europa.eu/newsroom/document.cfm?doc_id=45631 (fetched and read 2026-12-20). The risk list for workplace monitoring, the prevention-before-detection rule, and the position that keystroke logging and screen capture of remote workers are very unlikely to have a legal ground. Pre-GDPR and advisory.
+
+**ICO, "Employment practices and data protection: monitoring workers" (October 2023)** `[web search — verify]` — the current UK authority; ico.org.uk refused automated fetches on 2026-12-20.
+
+**CNIL, sanction SAN-2023-021 (27 December 2023; EUR 32 million, announced 23 January 2024)** `[web search — verify]` — warehouse productivity monitoring. The CNIL's English release has been withdrawn under its time-limited publicity rule (the URL now serves a placeholder) and Légifrance refused the fetch; number, date and amount were confirmed by search only. Locate the délibération on Légifrance before citing.
+
+Best for: productivity and activity tracking, device and network monitoring, DLP, remote-work tooling, vehicle telematics.
+
+### CCTV / Video Surveillance
+
+Card: `references/analogs/cctv.md`.
+
+**EDPB Guidelines 3/2019 on processing of personal data through video devices (v2.0, 29 January 2020)** `[regulator site]` — https://www.edpb.europa.eu/sites/default/files/files/file1/edpb_guidelines_201903_video_devices_en_0.pdf (fetched and read 2026-12-20). Necessity evidence, alternatives, retention (24–72 hours as the indicative range), signage, and the DPIA triggers at paras 136–138.
+
+Best for: premises CCTV, retail and workplace cameras, dash cams, smart-camera analytics. For facial recognition add the Live Facial Recognition section.
+
+### Marketing Personalisation, Profiling and Ad Targeting
+
+Card: `references/analogs/marketing-profiling.md`.
+
+**EDPB Guidelines 8/2020 on the targeting of social media users (v2.0, 13 April 2021)** `[regulator site]` — https://www.edpb.europa.eu/system/files/2021-04/edpb_guidelines_082020_on_the_targeting_of_social_media_users_en.pdf (fetched and read 2026-12-20).
+
+**CNIL, Deliberation SAN-2023-009 (15 June 2023; EUR 40 million)** `[regulator site]` — redacted English translation on the EDPB site: https://www.edpb.europa.eu/system/files/2023-08/fr_2023-06decisionpublic_redacted.pdf (fetched and read 2026-12-20). The rare decision that says which controls were accepted as sufficient — a consent-proof clause with audits, a purposes table, a joint-controller agreement — as well as what failed.
+
+Best for: CRM segmentation, loyalty programmes, lookalike audiences, retargeting, any shared-controller advertising chain.
+
+### Generative-AI Services (customer-facing chatbot, LLM feature)
+
+Card: `references/analogs/genai-chatbot.md`.
+
+**EDPB, Report of the work undertaken by the ChatGPT Taskforce (23 May 2024)** `[regulator site]` — https://www.edpb.europa.eu/system/files/2024-05/edpb_20240523_report_chatgpt_taskforce_en.pdf (fetched and read 2026-12-20).
+
+**EDPB Opinion 28/2024 on AI models (17 December 2024)** `[regulator site]` — https://www.edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf (fetched and partly read 2026-12-20). Carries the deployer's duty to assess whether a third-party model was lawfully developed.
+
+Best for: support chatbots, LLM features in a consumer product, any deployment of a third-party foundation model. For an internal assistant over workplace content use the Enterprise SaaS section instead.
+
+### Automated Scoring (credit, fraud, eligibility)
+
+Card: `references/analogs/credit-scoring.md`.
+
+**CJEU, C-634/21 SCHUFA Holding (Scoring), 7 December 2023** `[official publication]` — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62021CJ0634 — and **C-203/22 Dun & Bradstreet Austria, 27 February 2025** `[official publication]` — https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62022CJ0203 (both fetched and read 2026-12-20). A score a third party relies on strongly is itself an Art. 22 decision; the person is owed an explanation of the procedure and principles actually applied.
+
+Best for: credit and affordability scoring, fraud and risk scoring that gates a service, tenant or insurance screening, any vendor score the controller acts on.
 
 ### Health / Public-Health Technology
 

@@ -85,7 +85,9 @@ Two discipline rules:
 
 1. **A post-mitigation score is a commitment, not a wish.** Score it only for mitigations
    specific enough to appear in Section 5 with an owner and a target date. If the mitigation
-   is "improve security," there is no score — the risk stays unconditionally High.
+   is "improve security," there is no score — the risk stays unconditionally High. The builder
+   enforces this since v5.0: a post-mitigation score counts toward a conditional conclusion
+   only where a `mitigations` row covering that risk names an owner and a due date.
 2. **Do not launder scores through mitigation.** The same rubric applies: severity rarely
    moves (impact on the data subject is largely control-independent); likelihood is where
    mitigations work. A post-mitigation score that drops severity needs the same justification

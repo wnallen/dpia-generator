@@ -1,0 +1,761 @@
+{
+  "systemName": "Instalment Eligibility Check",
+  "date": "2026-12-20",
+  "tier": "full",
+  "controller": "Marlow & Finch Home GmbH",
+  "dpo": "S. Petersen",
+  "counsel": "Dr. A. Brandt, Brandt Datenschutz Rechtsanwaelte",
+  "reference": "DPIA-2026-031",
+  "status": "Draft",
+  "jurisdictions": [
+    "eu-gdpr",
+    "uk-gdpr",
+    "ch-fadp"
+  ],
+  "regulatorConclusions": {
+    "eu-gdpr": {
+      "priorConsultation": "conditional"
+    },
+    "uk-gdpr": {
+      "priorConsultation": "conditional"
+    },
+    "ch-fadp": {
+      "fdpicConsultation": false
+    }
+  },
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "COVER NOTE"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Regime",
+        "Triggering conclusion",
+        "Basis"
+      ],
+      "rows": [
+        [
+          "EU GDPR",
+          "Mandatory",
+          "Art. 35(3)(a): systematic evaluation by automated means on which decisions with significant effects are based."
+        ],
+        [
+          "UK GDPR",
+          "Mandatory",
+          "Same test; UK customers are offered the service (Art. 3(2)(a))."
+        ],
+        [
+          "Switzerland revFADP",
+          "Mandatory",
+          "Art. 22: high risk to personality rights from automated eligibility decisions [official publication]."
+        ]
+      ],
+      "widths": [
+        22,
+        20,
+        58
+      ]
+    },
+    {
+      "type": "para",
+      "text": "Assumptions. The controller confirmed all facts in Section 1 except the credit reference agency's retention of enquiry records, which is open question B1. Prior work: the controller states that no earlier DPIA exists on instalment payments; this is a cold start. The customer privacy notice (version of 2 November 2026) was supplied and is checked in Section 1.10."
+    },
+    {
+      "type": "para",
+      "text": "Reference analog. No published DPIA on retail instalment scoring was found in the catalog. The assessment anchors on the two Court of Justice rulings on credit scoring (C-634/21 and C-203/22), read through the skill's analog card; they state what the controller must do, not how another controller scored its risks."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "EXECUTIVE SUMMARY"
+    },
+    {
+      "type": "para",
+      "text": "This DPIA assesses the automated eligibility check for the new pay-in-instalments option, which decides at checkout whether a customer may pay in instalments by processing a credit score from an external agency together with the customer's order and payment history."
+    },
+    {
+      "type": "para",
+      "text": "A DPIA is mandatory under Art. 35(3)(a) GDPR: the check evaluates customers by automated means and the result decides whether a contract is offered."
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "R1 - A customer is wrongly refused on stale or mistaken data with no human to turn to: residual High (High x Medium).",
+        "R2 - A refused customer cannot find out why and so cannot contest: residual High (High x Medium).",
+        "R3 - The in-house model disadvantages a protected group through proxy data: residual Medium."
+      ]
+    },
+    {
+      "type": "para",
+      "text": "Article 36 prior consultation is required only if the controller proceeds without implementing the Section 5 mitigations; with M1 to M3, M5 and M6 in place before launch, no residual risk rates High and consultation is not required."
+    },
+    {
+      "type": "para",
+      "text": "We recommend the controller proceed conditionally on the Section 5 mitigations. The design as it stands - an automated refusal with a generic notice - does not meet Article 22(3) and should not go live."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SECTION 1 - DESCRIPTION OF THE PROCESSING (Art. 35(7)(a))"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.1 Nature of the processing"
+    },
+    {
+      "type": "para",
+      "text": "At checkout the shop sends name, address and date of birth to the credit reference agency, receives a score, combines it with an in-house score built from order and payment history, and returns approve or refuse within two seconds. A refused customer is shown the other payment methods."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.2 Scope"
+    },
+    {
+      "type": "para",
+      "text": "About 180,000 checks a year: Germany 70 per cent, United Kingdom 20, Switzerland 10 [user provided]."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.3 Context"
+    },
+    {
+      "type": "para",
+      "text": "A consumer contract. Customers expect a credit check when they ask to pay later; they do not expect a refusal without reasons, and a refusal can feel like a judgement on their standing."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.4 Purposes"
+    },
+    {
+      "type": "para",
+      "text": "Deciding eligibility for instalment payment and limiting payment default (Art. 6(1)(b); Art. 22(2)(a) - see 2.2). Scores are not used for marketing."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.5 Categories of personal data"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Data category",
+        "Examples",
+        "Special category",
+        "Source"
+      ],
+      "rows": [
+        [
+          "Identity",
+          "Name, address, date of birth",
+          "N",
+          "Customer"
+        ],
+        [
+          "Agency score",
+          "Probability value and score band",
+          "N",
+          "Credit reference agency"
+        ],
+        [
+          "Order and payment history",
+          "Orders, returns, late payments over 24 months",
+          "N",
+          "Controller's shop system"
+        ],
+        [
+          "Decision record",
+          "Outcome, scores used, time",
+          "N",
+          "Eligibility service"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.6 Categories of data subjects"
+    },
+    {
+      "type": "para",
+      "text": "Adult customers who choose instalment payment. Some will be in financial difficulty, a vulnerable group for this purpose."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.7 Recipients and processors"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Recipient",
+        "Role",
+        "Location",
+        "Lawful basis for sharing"
+      ],
+      "rows": [
+        [
+          "Credit reference agency",
+          "Independent controller",
+          "Germany",
+          "Art. 6(1)(f) for the enquiry; agency's own basis for the score"
+        ],
+        [
+          "Payment service provider",
+          "Processor",
+          "Ireland",
+          "Art. 28 contract [user provided]"
+        ],
+        [
+          "Customer Finance team",
+          "Internal",
+          "Hamburg",
+          "Need to know"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.8 Retention"
+    },
+    {
+      "type": "para",
+      "text": "Decision records: 90 days, then deleted, unless a complaint is open [user provided]. Agency enquiry record: not confirmed (B1)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.9 Cross-border transfers"
+    },
+    {
+      "type": "para",
+      "text": "None outside the EEA. Data of UK and Swiss customers comes into the EEA; nothing is sent back beyond the decision shown to the customer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.10 Privacy policy consistency check"
+    },
+    {
+      "type": "noticeCheck",
+      "notice": {
+        "source": "Customer privacy notice, https://www.marlow-finch.example/privacy",
+        "audience": "customers",
+        "date": "2026-11-02"
+      },
+      "rows": [
+        {
+          "commitment": "We do not make decisions about you by automated means alone.",
+          "section": "s. 6",
+          "processing": "Instalment eligibility is decided automatically at checkout",
+          "verdict": "conflict",
+          "action": "Amend s. 6 before launch - M6, owner: Data Protection Officer"
+        },
+        {
+          "commitment": "We share your details with credit reference agencies only where you choose to pay on account.",
+          "section": "s. 4.3",
+          "processing": "The same sharing now also happens for instalment payment",
+          "verdict": "drift",
+          "action": "Add instalment payment to s. 4.3 - M6, owner: Data Protection Officer"
+        },
+        {
+          "commitment": "We keep order data for ten years to meet tax law.",
+          "section": "s. 8",
+          "processing": "Decision records are kept 90 days; order data unchanged",
+          "verdict": "consistent"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SECTION 2 - NECESSITY AND PROPORTIONALITY (Art. 35(7)(b))"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.1 Necessity"
+    },
+    {
+      "type": "para",
+      "text": "Offering credit without assessing ability to pay would harm customers and the controller alike, so some check is necessary. A fully manual check is not workable at 500 checkouts a day and two seconds' patience. The less intrusive design is the one recommended here: automate the approval, and give every refusal a human route."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.2 Lawful basis"
+    },
+    {
+      "type": "para",
+      "text": "Art. 6(1)(b): the check is a step taken at the customer's request before entering the instalment contract. The automated decision needs its own footing in Art. 22(2). We rely on Art. 22(2)(a) - necessary for entering into the contract - and we flag the weakness: the Court treats Art. 22(1) as a prohibition in principle (C-634/21, para 52), and 'necessary' will be read narrowly. The argument holds only with the Art. 22(3) safeguards actually working. The agency's score is itself an automated decision where the controller 'draws strongly' on it (C-634/21, operative part), which is the case here."
+    },
+    {
+      "type": "para",
+      "text": "The Article 6 and 22 conclusions do not transplant unchanged. In the United Kingdom, Articles 22A to 22D permit this decision with safeguards; in Switzerland the duty is to inform and to offer review (Art. 21 revFADP). Section 6 sets out both."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.3 Data minimization"
+    },
+    {
+      "type": "para",
+      "text": "Postcode and age band were proposed as model inputs and add little predictive value; both should be dropped (see R3). Date of birth is needed only to match the agency record."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.4 Accuracy"
+    },
+    {
+      "type": "para",
+      "text": "The agency's data may be stale or belong to a namesake. The controller cannot see or correct it, which is why a refusal must tell the customer where the score came from."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.5 Storage limitation"
+    },
+    {
+      "type": "para",
+      "text": "Ninety days for decision records is enough to handle a challenge and short enough that a past refusal does not follow the customer."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.6 Purpose limitation"
+    },
+    {
+      "type": "para",
+      "text": "Scores must not reach the marketing data warehouse. Today nothing technical prevents it (R6)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.7 Data subject rights"
+    },
+    {
+      "type": "para",
+      "text": "Access under Art. 15(1)(h) now means an explanation of 'the procedure and principles actually applied' to the customer's own result (C-203/22, para 58); a description of the model in general terms will not do. The right to human intervention, to state a view and to contest (Art. 22(3)) has no process behind it yet."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "2.8 Proportionality conclusion"
+    },
+    {
+      "type": "para",
+      "text": "The processing as designed is conditionally proportionate to its purpose, on the condition that mitigations M1 to M3, M5 and M6 are in place before launch."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SECTION 3 - CONSULTATION OF STAKEHOLDERS (Art. 35(2), (9))"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3.1 DPO consultation"
+    },
+    {
+      "type": "para",
+      "text": "Pending; this draft is the basis for it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3.2 Data subject consultation"
+    },
+    {
+      "type": "para",
+      "text": "Not conducted. A consumer association's view on the refusal wording would be proportionate and is recommended before the notice text is fixed."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "3.3 Other stakeholders"
+    },
+    {
+      "type": "para",
+      "text": "Customer Finance (human review), Data Science (model inputs and testing), Legal (agency contract)."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SECTION 4 - RISK ASSESSMENT (Art. 35(7)(c))"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4.1 Risk identification methodology"
+    },
+    {
+      "type": "para",
+      "text": "Risks are assessed per the CNIL PIA methodology aligned with WP248rev01, on a 3x3 likelihood x severity matrix. Severity is judged from the customer's side: refusal of instalment payment while other payment methods remain is Medium, not High."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4.2 Risk register"
+    },
+    {
+      "type": "riskRegister",
+      "id": "main",
+      "rows": [
+        {
+          "id": "R1",
+          "risk": "A customer is wrongly refused on stale or mistaken agency data, with no human to turn to",
+          "likelihood": "High",
+          "severity": "Medium",
+          "controls": "Agency's own accuracy duties; none on the controller's side",
+          "residualLikelihood": "High",
+          "residualSeverity": "Medium",
+          "mitigatedLikelihood": "Low",
+          "mitigatedSeverity": "Medium"
+        },
+        {
+          "id": "R2",
+          "risk": "A refused customer cannot learn the reasons and so cannot contest the decision",
+          "likelihood": "High",
+          "severity": "Medium",
+          "controls": "Generic sentence in the privacy notice",
+          "residualLikelihood": "High",
+          "residualSeverity": "Medium",
+          "mitigatedLikelihood": "Low",
+          "mitigatedSeverity": "Medium"
+        },
+        {
+          "id": "R3",
+          "risk": "The in-house model disadvantages a protected group through proxies such as postcode or age band",
+          "likelihood": "Medium",
+          "severity": "High",
+          "controls": "No special-category inputs; postcode and age band removed before launch",
+          "residualLikelihood": "Low",
+          "residualSeverity": "High"
+        },
+        {
+          "id": "R4",
+          "risk": "Illegitimate access to scores and decision records by staff or an attacker",
+          "likelihood": "Medium",
+          "severity": "Medium",
+          "controls": "Encryption, role-based access, 90-day deletion",
+          "residualLikelihood": "Low",
+          "residualSeverity": "Medium"
+        },
+        {
+          "id": "R5",
+          "risk": "Unwanted change or loss of decision records needed to answer a challenge",
+          "likelihood": "Low",
+          "severity": "Medium",
+          "controls": "Append-only store; daily backup",
+          "residualLikelihood": "Low",
+          "residualSeverity": "Medium"
+        },
+        {
+          "id": "R6",
+          "risk": "Scores are reused to segment customers for marketing",
+          "likelihood": "Medium",
+          "severity": "Medium",
+          "controls": "Policy restriction only",
+          "residualLikelihood": "Medium",
+          "residualSeverity": "Medium",
+          "mitigatedLikelihood": "Low",
+          "mitigatedSeverity": "Medium"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4.3 Risk-by-risk narrative"
+    },
+    {
+      "type": "para",
+      "text": "R1. No bad actor is needed: an outdated address or a namesake's record is enough, and credit files contain such errors as a matter of course. The Court records that an insufficient score leads to refusal 'in almost all cases' (C-634/21, para 48). Every instalment customer is exposed. Likelihood stays High because the controller has no control of its own."
+    },
+    {
+      "type": "para",
+      "text": "R2. The refusal screen gives no reason and the notice gives one generic sentence. Without reasons the rights to state a view and to contest 'lose their purpose' in substance (C-203/22, paras 55-56). This is a design gap, not a chance event, hence High likelihood."
+    },
+    {
+      "type": "para",
+      "text": "R3. Removing postcode and age band takes out the obvious proxies; order history can still correlate with protected characteristics. The effect on an individual - exclusion on a protected ground - is High severity. Likelihood is Low but untested, which is what M4 addresses."
+    },
+    {
+      "type": "para",
+      "text": "R6. Marketing analysts have read access to the eligibility database today. The policy says they may not use scores; nothing stops them."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "4.4 Risk matrix visualization"
+    },
+    {
+      "type": "matrix",
+      "stage": "inherent",
+      "source": "main"
+    },
+    {
+      "type": "matrix",
+      "stage": "residual",
+      "source": "main"
+    },
+    {
+      "type": "matrix",
+      "stage": "mitigated",
+      "source": "main"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SECTION 5 - MEASURES TO ADDRESS RISKS (Art. 35(7)(d))"
+    },
+    {
+      "type": "mitigations",
+      "source": "main",
+      "rows": [
+        {
+          "id": "M1",
+          "measure": "Human review of any refusal on request, within two working days, by a reviewer with authority to overturn",
+          "kind": "Organizational",
+          "risks": [
+            "R1"
+          ],
+          "owner": "Head of Customer Finance",
+          "due": "pre-launch"
+        },
+        {
+          "id": "M2",
+          "measure": "Refusal screen and e-mail name the main factors, the agency as the score's source, and how to ask for review",
+          "kind": "Transparency",
+          "risks": [
+            "R1",
+            "R2"
+          ],
+          "owner": "Product Lead, Checkout",
+          "due": "pre-launch"
+        },
+        {
+          "id": "M3",
+          "measure": "Individual explanation on request: which of the customer's data were used and what change would have altered the result",
+          "kind": "Transparency",
+          "risks": [
+            "R2"
+          ],
+          "owner": "Data Protection Officer",
+          "due": "pre-launch"
+        },
+        {
+          "id": "M4",
+          "measure": "Test outcomes for disparate refusal rates before launch and yearly; document and act on findings",
+          "kind": "Technical",
+          "risks": [
+            "R3"
+          ],
+          "owner": "Head of Data Science",
+          "due": "2027-06-30",
+          "effect": "Rating stays Medium (severity unchanged) and is accepted"
+        },
+        {
+          "id": "M5",
+          "measure": "Agency contract: correction of disputed data within a set time, and the scoring logic made available to the controller for explanations",
+          "kind": "Contractual",
+          "risks": [
+            "R1",
+            "R2"
+          ],
+          "owner": "General Counsel",
+          "due": "pre-launch"
+        },
+        {
+          "id": "M6",
+          "measure": "Amend privacy notice ss. 4.3 and 6 to describe the automated eligibility decision and the agency sharing",
+          "kind": "Transparency",
+          "risks": [
+            "R2"
+          ],
+          "owner": "Data Protection Officer",
+          "due": "pre-launch"
+        },
+        {
+          "id": "M7",
+          "measure": "Remove marketing roles' access to the eligibility database; separate schema",
+          "kind": "Technical",
+          "risks": [
+            "R6"
+          ],
+          "owner": "Head of Data Engineering",
+          "due": "2027-01-31"
+        }
+      ]
+    },
+    {
+      "type": "para",
+      "text": "Article 36 Prior Consultation: based on the residual risk assessment in Section 4, prior consultation with the competent supervisory authority is required only if the controller proceeds without M1, M2, M3 and M5; with those in place before the first instalment decision is taken, R1 and R2 rate Low and consultation is not required."
+    },
+    {
+      "type": "regulatorTable",
+      "notes": {
+        "eu-gdpr": "R1 and R2 High on existing controls; Low once M1-M3 and M5 are in place",
+        "uk-gdpr": "Same register; the Information Commission is consulted separately if the condition fails",
+        "ch-fadp": "No high risk remains despite the measures envisaged once M1-M3 and M5 are in place. If the controller proceeds without them, the FDPIC's opinion under Art. 23(1) is needed unless the Art. 23(4) adviser route is used and documented"
+      }
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SECTION 6 - JURISDICTIONAL DIVERGENCE"
+    },
+    {
+      "type": "para",
+      "text": "The controller applies the EU standard in all three markets; the higher standard applies unless carved out, and no carve-out is taken."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6.1 United Kingdom"
+    },
+    {
+      "type": "para",
+      "text": "Articles 22A to 22D UK GDPR, in force since 5 February 2026, permit a solely automated significant decision on non-special-category data provided safeguards are in place: information, the chance to make representations, human intervention and a way to contest [web search - verify]. M1 to M3 meet them. The UK position would allow a lighter approach than the EU one; the controller does not take that divergence. The Information Commission's final guidance on automated decisions (9 December 2026) was not read in this run (B3)."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "6.2 Switzerland"
+    },
+    {
+      "type": "para",
+      "text": "Art. 21 revFADP requires the controller to tell the customer of a decision based solely on automated processing and to let them state their position and ask for review by a person [model knowledge - verify]. The statute contains an exception for decisions directly connected with a contract; counsel should confirm whether it helps where the customer's request is refused (B4). M1 and M2 satisfy the duty in any event. Arts. 22 and 23 mirror the DPIA and consultation duties [official publication]."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SECTION 7 - CONCLUSION AND APPROVAL"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "7.1 Counsel's conclusion"
+    },
+    {
+      "type": "para",
+      "text": "Counsel recommends that the controller proceed only with M1, M2, M3, M5 and M6 in place at launch. The controller's decision whether to accept the remaining Medium residual on R3 is reserved."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "7.2 Open items requiring resolution before sign-off"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "B1 to B4 in Appendix B.",
+        "Evidence that M1's review route is staffed and that reviewers can overturn a refusal."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "7.3 Review cadence"
+    },
+    {
+      "type": "para",
+      "text": "Annually, and on a change of agency or score product, a material change to the in-house model, a change in law or a relevant ruling, an incident, or a pattern of upheld challenges."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "7.4 Sign-off"
+    },
+    {
+      "type": "signature",
+      "rows": [
+        [
+          "Controller",
+          "",
+          ""
+        ],
+        [
+          "Data Protection Officer",
+          "",
+          ""
+        ],
+        [
+          "Counsel",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "pagebreak"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "APPENDIX A - REFERENCE DPIAS AND AUTHORITIES CITED"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Regulation (EU) 2016/679, Arts. 5, 6(1)(b), 15(1)(h), 22, 35(3)(a), 36 [official publication].",
+        "CJEU, Case C-634/21, SCHUFA Holding (Scoring), 7 December 2023, paras 48, 52 and operative part, https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62021CJ0634 [official publication] - read 2026-12-20 via the skill's analog card; not re-fetched in this run.",
+        "CJEU, Case C-203/22, Dun & Bradstreet Austria, 27 February 2025, paras 55-56, 58, https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:62022CJ0203 [official publication] - read 2026-12-20 via the skill's analog card; not re-fetched in this run. Paras 55-56 were read through a summarising reader; verify before relying on the wording.",
+        "UK GDPR Arts. 22A-22D as inserted by the Data (Use and Access) Act 2025 [web search - verify].",
+        "Swiss Federal Act on Data Protection, Arts. 22-23 [official publication]; Art. 21 [model knowledge - verify].",
+        "Article 29 Working Party, Guidelines on DPIA (WP248rev01) [model knowledge - verify].",
+        "No source was fetched during this run; the two judgments are cited as read on 2026-12-20 for the analog card."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "APPENDIX B - OPEN QUESTIONS AND FOLLOW-UP ITEMS"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "B1 - How long the agency keeps the enquiry record, and whether an enquiry itself affects the customer's score.",
+        "B2 - Whether section 31 of the German Federal Data Protection Act supports the agency's scoring; the Court left this to the national court (C-634/21, para 71 as reported on the card - not re-checked).",
+        "B3 - Read the Information Commission's final guidance on automated decisions (9 December 2026) and confirm 6.1.",
+        "B4 - Confirm the reach of the contract exception in Art. 21 revFADP."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "APPENDIX C - REVISION HISTORY"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Version",
+        "Date",
+        "Author",
+        "Summary of changes"
+      ],
+      "rows": [
+        [
+          "1.0",
+          "2026-12-20",
+          "dpia-generator (AI)",
+          "Initial draft for counsel review"
+        ]
+      ],
+      "widths": [
+        12,
+        16,
+        26,
+        46
+      ]
+    }
+  ]
+}

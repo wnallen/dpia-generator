@@ -6,6 +6,8 @@ A Claude Skill that drafts a Data Protection Impact Assessment under Article 35 
 
 Given a description of a new or modified processing activity, the Skill gathers what is missing, maps the applicable regimes, and screens each regime's own trigger. Coverage is EU/UK GDPR plus one module per further jurisdiction in `references/jurisdictions/` — currently the US states, Quebec, Brazil, China, India, Switzerland, Singapore, Malaysia, Indonesia, Vietnam, Australia, South Korea, and Kenya; that directory is the authoritative list. The analysis is anchored in real published DPIAs and regulator guidance (ICO — now the Information Commission — CNIL, EDPB, CPPA, ANPD, and peers), and risks are scored on a 3×3 likelihood × severity matrix. The deliverable is a reasoned Word document: cover page, executive summary, necessity/proportionality analysis, controls inventory, residual ratings, mitigations, per-regime regulator-engagement flags (Article 36 prior consultation and its analogs), and a Jurisdictional Divergence section wherever a covered regime changes the answer. Regimes without a module are named as not covered rather than silently absorbed.
 
+The document scales with the risk: a one-to-three-page **screening memo** for a threshold question, a **standard** DPIA of five to eight pages for a DPO-led GDPR run, and the **full** regulator-ready document where counsel, several regimes or a High residual call for it. Eight distilled analog cards (`references/analogs/`) let the analog step work offline, and `examples/` holds a buildable manifest for each tier.
+
 # Important
 
 Every output from this Skill is a draft for human review — by counsel where one is in the loop, by the Data Protection Officer otherwise — not legal advice, not a legal conclusion, not a substitute for a lawyer. This Skill may make review faster; it does not replace it.
@@ -59,6 +61,8 @@ dpia-generator/
 ├── .github/
 │   └── workflows/
 │       └── test.yml                  # CI: runs the regression suite on every push and PR
+├── examples/                         # One golden manifest per output tier, built by the suite
+│   └── README.md
 ├── docs/
 │   ├── eval-prompts.md               # Graded skill-level eval prompts (workflow behaviors
 │   │                                 #   the regression suite cannot test)
@@ -71,6 +75,8 @@ dpia-generator/
 │   ├── currency-log.md               # Dated corroboration/currency passes (maintenance reading only)
 │   ├── notice-profile.md             # Privacy-notice profile: portable YAML schema, indexing mode,
 │   │                                 #   staleness rules, and what the profile feeds on DPIA runs
+│   ├── analogs/                      # Eight distilled analog cards (risks, controls, outcome wording,
+│   │                                 #   pinpoints) so the analog step works offline; README indexes them
 │   ├── published-dpias.md            # Curated catalog of real DPIAs, DPA decisions and regulator guides
 │   ├── jurisdictions/                # One module per non-EU regime (trigger test, Art. 35(7)
 │   │   │                             #   crosswalk, regulator engagement, privilege posture)

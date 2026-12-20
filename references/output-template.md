@@ -2,6 +2,40 @@
 
 Read this before authoring the manifest in Step 5. The structure below is the constant across all DPIAs produced by this skill; only the narrative content changes per processing activity. The document is assembled by `scripts/build_dpia.js` from a JSON manifest — **do not hand-write a per-run generator**; the block-by-block mapping from this template to manifest blocks is at the end of this file.
 
+## Output Tiers
+
+The manifest's top-level `"tier"` (SKILL.md Step 0.7) selects one of three structures. Everything
+below "File and Header" describes the **full** tier; the two shorter tiers are defined here. Cover
+page, header, footer, register, matrices, mitigations table and every gate are identical at all
+three. Golden manifests for each sit in `examples/` — copy the skeleton, replace the content.
+
+**`screening` — screening memo (budget 1,000 words; title "DPIA SCREENING ASSESSMENT", filename
+prefix `DSA_`).** Headings, in order:
+
+1. **Screening conclusion** — required / not required per regime, in the first sentence; then the one condition that keeps it true.
+2. **The processing** — what, whose data, which categories, which vendor, how long. A short `table` is usually enough.
+3. **The screen** — Art. 35(3) triggers and the nine WP248 criteria as a `table` (criterion | met? | why), plus the national list checked.
+4. **Risks noted** — a `riskRegister` of the few risks that exist (no matrix block needed). A High residual is refused at this tier: move to standard.
+5. **What would change this** — the concrete changes that would trigger a full DPIA (new data category, new purpose, new recipient).
+6. **Sources and sign-off** — tagged citations as `bullets`, then the `signature` block.
+
+No cover note, no appendices: assumptions go in section 2, open questions in section 5.
+
+**`standard` — the default (budget 4,000 words).** Headings, in order:
+
+- **Summary and decision** — the full tier's executive summary, decision first: may the controller proceed, on what conditions, who does what by when.
+- **Scope and basis** — replaces the cover note: applicable regimes and their triggering conclusions, assumptions, prior-work reconciliation, the analog relied on. Half a page.
+- **1–7** — the same seven sections as the full tier, each cut to what the decision needs: sub-sections merge into one heading each; §4 carries the register, a narrative paragraph only for Medium and High residuals, and the residual matrix alone; §5 is the `mitigations` block plus the consultation statement; §6 is one line on EU-only scope.
+- **Appendix A — Sources** — every citation with its tag; open questions follow as a short list under the same heading where there are any.
+
+**`full`** — the structure in the rest of this file, preceded by a **contents list**: a builder-generated
+page after the cover linking to every level-1 and level-2 heading (no page numbers — a static
+list cannot go stale in a viewer that does not update fields). Top-level `"toc": true|false`
+overrides the tier default at any tier.
+
+**Links.** URLs written in full inside `bullets`, table cells, `mitigations` rows and a `para`
+that sets `"link": true` render as live hyperlinks. Write the URL itself, not link text.
+
 ## File and Header
 
 **Filename:** `[prefix]_[SystemName]_[YYYY-MM-DD].docx`, saved to `/mnt/user-data/outputs/`. The prefix is derived by the builder from the document title's initials: the default title yields `DPIA_`; a `docTitle` of "DATA PROTECTION ASSESSMENT" yields `DPA_` — a producible record must not ship under a DPIA filename.
@@ -153,18 +187,18 @@ The register is rendered by the `riskRegister` block; its columns are fixed by t
 
 1. **ID** (R1, R2, R3, …) — manifest `id`
 2. **Risk to data subjects** — the feared event, named concretely — manifest `risk`
-3. **Inherent (L × S)** — manifest `likelihood` × `severity`
-4. **Inherent** rating — *derived*, colour-coded
-5. **Existing / planned controls** — manifest `controls`
-6. **Residual (L × S)** — manifest `residualLikelihood` × `residualSeverity`
-7. **Residual** rating — *derived*, colour-coded, with `*` on any High rating (Art. 36)
-8. **Post-mitigation** — *optional*: appears only when at least one row states
+3. **Inherent** — the *derived* rating in bold, colour-coded, with the manifest's `likelihood` × `severity` on a second line beneath it
+4. **Existing / planned controls** — manifest `controls`
+5. **Residual** — the *derived* rating, colour-coded, with `*` on any High rating (Art. 36), and `residualLikelihood` × `residualSeverity` beneath it
+6. **Post-mitigation** — *optional*: appears only when at least one row states
    `mitigatedLikelihood` + `mitigatedSeverity` (together or not at all) — the residual expected
    once Section 5's recommended mitigations are implemented. Rendered `L x S = Rating`, derived
    and colour-coded; a stated `mitigatedRating` is checked like the other ratings (exit 3 on
    disagreement). This column is what makes a "conditional" consultation conclusion derivable.
 
 The ratings columns are **not** manifest inputs: the builder derives them from `risk-matrix.md`'s mapping. Stating `inherentRating` / `residualRating` in the manifest is optional and is treated as an assertion to be checked — a disagreement stops the build with exit 3. See the risk-rating gate in SKILL.md Step 5.
+
+**Rating and scores share a cell** (since v5.0) so the two text columns get the width: eight columns broke words mid-syllable on A4 portrait.
 
 **Threat scenario and data subjects affected do not get register columns.** An eleven-column table is unreadable on A4 portrait, and both fields need prose rather than a cell. They belong in §4.3's risk-by-risk narrative, which must, for every Medium or High residual risk, name the threat actor and route, the categories of data subjects affected, the controls relied on, and why the residual rating lands where it does.
 
@@ -185,13 +219,16 @@ Color the cells per the matrix in `risk-matrix.md` (Low cells green, Medium cell
 
 ## Section 5 — Measures to Address Risks (Art. 35(7)(d))
 
-For each Medium or High residual risk identified in Section 4, list:
+Section 5 is one `mitigations` block — **never a hand-authored `table`** — with one row per recommended measure. The builder renders ID | Mitigation | Type | Risks | Owner | Due | Effect:
 
-- **Recommended additional mitigation** (specific, actionable)
-- **Type** (Technical / Organizational / Contractual / Transparency)
-- **Owner** (function or role, with placeholder for name)
-- **Target implementation date** (placeholder for the controller to complete)
-- **Effect on residual rating** (e.g., "expected to reduce R3 from Medium to Low likelihood")
+- **`measure`** — specific and actionable ("role-based access to score history, reviewed quarterly"), never "improve security".
+- **`kind`** — Technical / Organizational / Contractual / Transparency.
+- **`risks`** — the register IDs the measure addresses; an ID not in the register is exit 1. Every Medium or High residual should be covered by at least one row (the builder notes any that is not).
+- **`owner`** — a role or function taken from the facts. Omit it when unknown: the cell renders `[to be named]` and the row is uncommitted. Never invent one.
+- **`due`** — a real `YYYY-MM-DD`, or `"pre-launch"` (rendered "Before processing starts"). Omit when unknown (`[to be set]`).
+- **`effect`** — optional free text. The builder already writes the rating change for each linked risk from the register's post-mitigation scores ("R1: High → Low"); add words only for what the scores do not say.
+
+A row with both a named owner and a due date is **committed**. Commitment is what the conditional pathway below rests on.
 
 End the section with the **Article 36 flag**:
 
@@ -199,7 +236,7 @@ End the section with the **Article 36 flag**:
 
 The trigger is **any residual rating of High**, not only High likelihood × High severity — a Medium × High residual rates High and engages Art. 36 the same way. Where the register carries a starred row, this statement must say "does", the executive summary must carry the flag, and the cover-page `status` should normally be `Requires Art. 36 Prior Consultation`; the builder warns on stderr in either direction — a starred row with a status that does not reflect it, or that status with no starred row.
 
-**Conditional pathway.** Art. 36(1) keys to high risk *in the absence of mitigating measures*. Where every High-rated residual carries a post-mitigation score below High, the honest statement is conditional, and the builder derives exactly that: "Article 36 prior consultation is required **only if** the controller proceeds without implementing the Section 5 mitigations; with those mitigations implemented before processing commences, no residual risk rates High and consultation is not required." Declare `"conditional"` in the manifest (the gate checks it); the register footnote and engagement table carry the conditional language; the recommended cover status is `Draft` with the executive summary stating the condition. Where any High residual has no post-mitigation score below High, the unconditional flag stands.
+**Conditional pathway.** Art. 36(1) keys to high risk *in the absence of mitigating measures*. Where every High-rated residual carries a post-mitigation score below High, the honest statement is conditional, and the builder derives exactly that: "Article 36 prior consultation is required **only if** the controller proceeds without implementing the Section 5 mitigations; with those mitigations implemented before processing commences, no residual risk rates High and consultation is not required." Declare `"conditional"` in the manifest (the gate checks it, and since v5.0 also requires each such High residual to be covered by a committed `mitigations` row — a post-mitigation score with no owner and date behind it derives "required"); the register footnote and engagement table carry the conditional language; the recommended cover status is `Draft` with the executive summary stating the condition. Where any High residual has no post-mitigation score below High, the unconditional flag stands.
 
 A `matrix` block with `"stage": "mitigated"` may follow the residual matrix to show the post-mitigation grid.
 
@@ -251,6 +288,7 @@ Author the manifest against this table, then run the builder:
 
 | Template section | Manifest blocks |
 |---|---|
+| Tier and contents list | Top-level `tier` — `screening` \| `standard` \| `full` (unknown value is exit 1; a High residual under `screening` is exit 1; over-budget text warns). Top-level `toc` — boolean, default on for `full` only. |
 | Cover page | Top-level fields — `systemName`, `date`, `version`, `controller`, `dpo`, `counsel`, `reference`, `status`. Emitted automatically; no block needed. `counsel` is genuinely optional and is the posture signal: omit it on a DPO-led run and the cover carries no Counsel of Record line, the header reads "CONFIDENTIAL — DRAFT FOR DPO REVIEW", and the footer says "for DPO review" — never fill it with a placeholder name. Optional `docTitle` overrides "DATA PROTECTION IMPACT ASSESSMENT" for regimes that name the instrument differently; optional `headerText` overrides the posture-derived header (`""` omits it — deliberate for documents drafted for regulator production; see the per-regime privilege notes); optional `statusOptions` overrides the per-regime derived status vocabulary (see the cover-page section above). |
 | Jurisdictional scope | Top-level `jurisdictions` — array of regime codes, default `["eu-gdpr"]`. Every code must exist in the builder's `REGIMES` registry. |
 | Regulator conclusions | Top-level `regulatorConclusions` — one entry per declared regime. **Required** (per regime) wherever a `riskRegister` block exists; prior-consultation regimes are checked against the register, exit 3 on disagreement. Legacy `art36` still accepted as an alias filling every declared prior-consultation regime without an explicit entry — the GDPR-family entries and Kenya (`ke-dpa`); refused where no declared regime engages prior consultation. |
@@ -265,7 +303,7 @@ Author the manifest against this table, then run the builder:
 | §4.2 Risk register | one `riskRegister` block (give it an `id` if the DPIA needs more than one); rows may add `mitigatedLikelihood`/`mitigatedSeverity` for the conditional-consultation pathway |
 | §4.3 Risk-by-risk narrative | `heading` + `para` per Medium/High residual risk |
 | §4.4 Matrix visualisation | two `matrix` blocks — `{"stage":"inherent"}` and `{"stage":"residual"}` (plus an optional `{"stage":"mitigated"}` where post-mitigation scores exist), all with `source` set to the register's `id` |
-| §5 Measures | `table` with the mitigation / type / owner / target date / effect columns |
+| §5 Measures | one `mitigations` block — `{"source":"<register id>","rows":[{"measure":"...","kind":"Technical","risks":["R1"],"owner":"CISO","due":"pre-launch"}]}`; unknown risk ID, bad `kind`, bad `due` or duplicate mitigation id is exit 1 |
 | §6 Jurisdictional divergence | `heading` + `para` per applicable regime; on EU-only scope, the heading plus one `para`: "Not applicable — EU-only scope." |
 | §7 Conclusion and approval | `heading` + `para` + one `signature` block |
 | Appendices A–C | `pagebreak`, then `heading` + `bullets` (A, B) and `table` (C) |

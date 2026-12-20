@@ -156,6 +156,128 @@ const CASES = [
     stderr: /derives "conditional"[\s\S]*consultation is avoidable/,
   },
   {
+    name: 'mitigations-missing-conditional',
+    why: 'v5.0: a "conditional" conclusion built with no Section 5 mitigations at all — a post-mitigation score with nothing behind it made consultation look avoidable.',
+    exit: 3,
+    stderr: /post-mitigation score for R1 is not backed by a "mitigations" row/,
+  },
+  {
+    name: 'mitigations-uncommitted-owner',
+    why: 'v5.0: a mitigation owned by "[name]" is nobody\'s; a placeholder owner does not commit the measure the conditional conclusion rests on.',
+    exit: 3,
+    stderr: /not backed by a "mitigations" row that names an owner and a due date/,
+  },
+  {
+    name: 'mitigations-uncommitted-due',
+    why: 'v5.0: a mitigation with no due date is not committed; the conditional pathway needs a date or the pre-launch commitment.',
+    exit: 3,
+    stderr: /not backed by a "mitigations" row/,
+  },
+  {
+    name: 'mitigations-wrong-risk-covered',
+    why: 'v5.0: commitment is per risk — a committed mitigation for R2 says nothing about the High residual on R1.',
+    exit: 3,
+    stderr: /post-mitigation score for R1 is not backed/,
+  },
+  {
+    name: 'mitigations-unknown-risk',
+    why: 'v5.0: a mitigation keyed to a risk the register does not carry is the Section 5 version of a dangling reference.',
+    exit: 1,
+    stderr: /risk "R9" is not a row of register "main"/,
+  },
+  {
+    name: 'mitigations-bad-due',
+    why: 'v5.0: "due" is a real date or the pre-launch commitment; free text ("Q1 2027") cannot be checked and must not pass as a commitment.',
+    exit: 1,
+    stderr: /"due" must be a real YYYY-MM-DD date or "pre-launch"/,
+  },
+  {
+    name: 'mitigations-bad-kind',
+    why: 'v5.0: the mitigation type vocabulary is fixed (Technical | Organizational | Contractual | Transparency).',
+    exit: 1,
+    stderr: /"kind" must be Technical\|Organizational\|Contractual\|Transparency/,
+  },
+  {
+    name: 'mitigations-duplicate-id',
+    why: 'v5.0: two mitigations sharing an id make "M1" ambiguous wherever the prose cites it.',
+    exit: 1,
+    stderr: /mitigation id "M1" is used by an earlier row/,
+  },
+  {
+    name: 'mitigations-render',
+    why: 'v5.0: the Effect column is derived from the register\'s own post-mitigation scores, uncommitted rows show their gaps, and URLs in a measure are live links.',
+    exit: 0,
+    noWarn: true,
+    check: (t) => [
+      [/R1: High \u2192 Medium/.test(t), 'effect derived from the register scores'],
+      [/Before processing starts/.test(t), 'pre-launch commitment rendered in words'],
+      [/\[to be named\]/.test(t) && /\[to be set\]/.test(t), 'uncommitted row shows its missing owner and date'],
+      [/Transparency/.test(t), 'kind normalised to the vocabulary'],
+      [/Closes the notice gap\./.test(t), 'free-text effect kept'],
+      [/\bM2\b/.test(t), 'default mitigation id assigned'],
+    ],
+    checkXml: (x) => [[/<w:hyperlink [^>]*r:id=/.test(x), 'URL in a measure is a hyperlink']],
+  },
+  {
+    name: 'tier-screening',
+    why: 'v5.0: the screening tier ships under its own title and filename prefix and carries no contents list.',
+    exit: 0,
+    noWarn: true,
+    check: (t) => [
+      [/DPIA SCREENING ASSESSMENT/.test(t), 'screening title on the cover'],
+      [!/CONTENTS/.test(t), 'no contents list on a screening memo'],
+    ],
+    checkPath: (out) => [[/DSA_Visitor_Sign_In_2026-12-20\.docx$/.test(out), 'screening filename prefix']],
+  },
+  {
+    name: 'tier-screening-high-residual',
+    why: 'v5.0: a screening memo cannot carry a High residual — the answer to "is a full assessment needed?" is then yes.',
+    exit: 1,
+    stderr: /"tier" is "screening" but a residual risk rates High/,
+  },
+  {
+    name: 'tier-unknown',
+    why: 'v5.0: the tier vocabulary is fixed; an unknown tier must not silently build as the full template.',
+    exit: 1,
+    stderr: /"tier" must be screening\|standard\|full/,
+  },
+  {
+    name: 'tier-budget',
+    why: 'v5.0: each short tier has a word budget; exceeding it warns so the draft is cut before delivery.',
+    exit: 0,
+    setup: (tmp, m) => { m.blocks.push({ type: 'para', text: Array(1101).join('word ') }); },
+    stderr: /WARNING \u2014 11\d\d words of manifest text exceeds the screening tier's 1000-word budget/,
+  },
+  {
+    name: 'toc-full-tier',
+    why: 'v5.0: the full tier opens with a contents list whose entries link to heading bookmarks (levels 1-2 only).',
+    exit: 0,
+    noWarn: true,
+    check: (t) => [[/CONTENTS/.test(t), 'contents heading present']],
+    checkXml: (x) => [
+      [(x.match(/<w:hyperlink [^>]*w:anchor="sec_\d+"/g) || []).length === 3, 'three contents entries (two level-1, one level-2; level 3 omitted)'],
+      [(x.match(/<w:bookmarkStart [^>]*w:name="sec_\d+"/g) || []).length === 3, 'each entry has a bookmark target'],
+    ],
+  },
+  {
+    name: 'toc-off',
+    why: 'v5.0: "toc": false suppresses the contents list on the full tier.',
+    exit: 0,
+    check: (t) => [[!/CONTENTS/.test(t), 'no contents list']],
+    checkXml: (x) => [[!/w:bookmarkStart/.test(x), 'no bookmarks written']],
+  },
+  {
+    name: 'hyperlinks',
+    why: 'v5.0: http(s) URLs in prose, bullets and table bodies are live links; trailing sentence punctuation is not part of the address and no other scheme is ever linked.',
+    exit: 0,
+    noWarn: true,
+    checkXml: (x) => [
+      [(x.match(/<w:hyperlink [^>]*r:id=/g) || []).length === 4, 'exactly four external links'],
+      [/guidelines_en<\/w:t>/.test(x), 'trailing full stop left outside the link'],
+      [/<w:t[^>]*>[^<]*javascript:alert\(1\)[^<]*https:\/\/localhost[^<]*ftp:\/\/example\.org\/f<\/w:t>/.test(x), 'non-http schemes and dotless hosts stay plain text'],
+    ],
+  },
+  {
     name: 'rating-gate',
     why: 'A stated rating that contradicts the derived one is a scoring error, not a typo.',
     exit: 3,
@@ -717,7 +839,7 @@ const CASES = [
       Object.keys(ref).forEach(L => Object.keys(ref[L]).forEach(S => {
         const { rating, flag } = ref[L][S];
         const id = L[0] + S[0];
-        const row = new RegExp(`‖ ${id} ‖ [^‖]+ ‖ ${L} x ${S} ‖ ${rating} ‖ [^‖]+ ‖ ${L} x ${S} ‖ ${rating}${flag ? ' \\*' : ''} ‖`);
+        const row = new RegExp(`‖ ${id} ‖ [^‖]+ ‖ ${rating} ‖ ${L} x ${S} ‖ [^‖]+ ‖ ${rating}${flag ? ' \\*' : ''} ‖ ${L} x ${S}(?: ‖|$)`); // v5.0 layout: rating, then its scores beneath
         out.push([row.test(t), `${L} likelihood x ${S} severity rates ${rating}${flag ? ' with the Art. 36 flag' : ', unflagged'}`]);
       }));
       return out;
@@ -1086,6 +1208,37 @@ function run() {
     bundledProblems.forEach(p => console.log(`      - ${p}`));
   } else {
     console.log('ok    bundled-ooxml-check');
+  }
+
+  // Golden examples (examples/*.json): the manifests SKILL.md points a run at
+  // as the model of each tier. They must build clean — exit 0, validated, no
+  // WARNING and no note about unaddressed residuals — or the exemplar teaches
+  // the defect.
+  const EXAMPLES = path.join(ROOT, 'examples');
+  const exampleFiles = fs.existsSync(EXAMPLES) ? fs.readdirSync(EXAMPLES).filter(f => f.endsWith('.json')).sort() : [];
+  if (!exampleFiles.length) { failed++; extra++; console.log('FAIL  examples — no golden manifests found in examples/'); }
+  for (const f of exampleFiles) {
+    extra++;
+    const m = JSON.parse(fs.readFileSync(path.join(EXAMPLES, f), 'utf8'));
+    m.outputDir = tmp;
+    const mp = path.join(tmp, 'example.' + f);
+    fs.writeFileSync(mp, JSON.stringify(m));
+    const r = spawnSync('node', [BUILDER, mp], { encoding: 'utf8' });
+    const err = r.stderr || '';
+    const problems = [];
+    if (r.status !== 0) problems.push(`exit ${r.status}, expected 0`);
+    if (/WARNING/.test(err)) problems.push('a golden example must build without warnings');
+    if (/no mitigations row addresses/.test(err)) problems.push('a golden example leaves a Medium/High residual unaddressed');
+    if (!m.tier) problems.push('a golden example must declare its "tier"');
+    if (r.status === 0 && !VALIDATED.test(err)) problems.push('no evidence that OOXML validation ran');
+    if (problems.length) {
+      failed++;
+      console.log(`FAIL  example:${f}`);
+      problems.forEach(p => console.log(`      - ${p}`));
+      if (err.trim()) console.log(`      stderr: ${err.trim().split('\n')[0]}`);
+    } else {
+      console.log(`ok    example:${f}`);
+    }
   }
 
   const total = CASES.length + extra;

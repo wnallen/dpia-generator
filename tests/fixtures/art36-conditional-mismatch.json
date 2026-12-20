@@ -19,6 +19,21 @@
           "mitigatedSeverity": "High"
         }
       ]
+    },
+    {
+      "type": "mitigations",
+      "rows": [
+        {
+          "id": "M1",
+          "measure": "Replace perimeter-only controls with per-record access checks.",
+          "kind": "Technical",
+          "risks": [
+            "R1"
+          ],
+          "owner": "CISO",
+          "due": "pre-launch"
+        }
+      ]
     }
   ]
 }

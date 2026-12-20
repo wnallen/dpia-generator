@@ -1,0 +1,30 @@
+{
+  "systemName": "Hyperlinks",
+  "date": "2026-12-20",
+  "blocks": [
+    {
+      "type": "para",
+      "text": "See the guidelines at https://www.edpb.europa.eu/guidelines_en. They apply (https://example.org/a_(b))."
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Source: http://example.org/x?y=1&z=2",
+        "Not a link: javascript:alert(1) or https://localhost or ftp://example.org/f"
+      ]
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Authority",
+        "URL"
+      ],
+      "rows": [
+        [
+          "EUR-Lex",
+          "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+        ]
+      ]
+    }
+  ]
+}

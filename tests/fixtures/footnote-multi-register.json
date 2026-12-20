@@ -7,7 +7,7 @@
     {
       "type": "heading",
       "level": 1,
-      "text": "SECTION 4 \u2014 RISK ASSESSMENT"
+      "text": "SECTION 4 — RISK ASSESSMENT"
     },
     {
       "type": "riskRegister",
@@ -23,6 +23,22 @@
           "residualSeverity": "High",
           "mitigatedLikelihood": "Low",
           "mitigatedSeverity": "High"
+        }
+      ]
+    },
+    {
+      "type": "mitigations",
+      "source": "a",
+      "rows": [
+        {
+          "id": "M1",
+          "measure": "Replace perimeter-only controls with per-record access checks.",
+          "kind": "Technical",
+          "risks": [
+            "R1"
+          ],
+          "owner": "CISO",
+          "due": "2026-10-01"
         }
       ]
     },

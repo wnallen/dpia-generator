@@ -1,0 +1,31 @@
+{
+  "systemName": "Visitor Sign-In",
+  "date": "2026-12-20",
+  "tier": "screening",
+  "art36": false,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "1. SCREENING CONCLUSION"
+    },
+    {
+      "type": "para",
+      "text": "A DPIA is not required."
+    },
+    {
+      "type": "riskRegister",
+      "rows": [
+        {
+          "id": "R1",
+          "risk": "Visitor log read by other visitors.",
+          "likelihood": "Medium",
+          "severity": "Low",
+          "controls": "Tablet sign-in.",
+          "residualLikelihood": "Low",
+          "residualSeverity": "Low"
+        }
+      ]
+    }
+  ]
+}
