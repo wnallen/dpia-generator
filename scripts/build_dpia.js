@@ -78,14 +78,27 @@
  *                                              //   "DATA PROTECTION ASSESSMENT" ->
  *                                              //   "DPA"); reduced to a basename,
  *                                              //   never a path
+ *   "tier": "standard",                        // optional: screening | standard | full
+ *                                              //   (SKILL.md Step 0.7). Sets the word
+ *                                              //   budget (1,000 / 4,000 / none; over
+ *                                              //   budget WARNS on stderr), the title
+ *                                              //   ("DPIA SCREENING ASSESSMENT", prefix
+ *                                              //   DSA_, for screening) and the contents
+ *                                              //   list default. Unknown value: exit 1.
+ *                                              //   screening + any High residual: exit 1.
+ *   "toc": null,                               // optional boolean; the linked contents
+ *                                              //   list after the cover (level 1-2
+ *                                              //   headings). Default: on for "full" only
  *   "blocks": [ ... ]                          // required, ordered content
  * }
  *
  * BLOCK TYPES
  *   {"type":"pagebreak"}
  *   {"type":"heading","level":1|2|3,"text":"SECTION 1 - ..."}
- *   {"type":"para","text":"...","italic":false}
+ *   {"type":"para","text":"...","italic":false,"link":false}
  *   {"type":"bullets","items":["...","..."]}
+ *      -- a full http(s) URL in a bullet, a table cell, a mitigations row, or a
+ *         para with "link":true renders as a live hyperlink. Write the URL itself.
  *   {"type":"table","columns":["A","B"],"rows":[["1","2"]],"widths":[40,60]}
  *   {"type":"riskRegister","id":"main",                     // id optional (default "default");
  *    "rows":[                                              //   referenced by a matrix block's "source"
@@ -95,6 +108,30 @@
  *        "mitigatedLikelihood":"Low","mitigatedSeverity":"High",  // optional post-mitigation scores,
  *        "mitigatedRating":"Medium"}                        //   together or not at all (design notes)
  *   ]}
+ *      -- renders six columns: ID | Risk | Inherent | Controls | Residual
+ *         [| Post-mitigation]; each rating cell stacks the derived rating over
+ *         its "L x S" scores.
+ *   {"type":"mitigations","source":"<riskRegister id>",   // Section 5; source defaults to "default"
+ *    "rows":[
+ *       {"id":"M1",                                       // optional (default M<n>); unique
+ *        "measure":"Role-based access to score history",  // required
+ *        "kind":"Technical",                              // Technical | Organizational |
+ *                                                         //   Contractual | Transparency
+ *        "risks":["R1","R3"],                             // required; ids in that register
+ *        "owner":"CISO",                                  // optional; a role from the facts
+ *        "due":"2027-03-01",                              // optional; YYYY-MM-DD or "pre-launch"
+ *        "effect":"..."}                                  // optional free text
+ *   ]}
+ *      -- renders ID | Mitigation | Type | Risks | Owner | Due | Effect. The
+ *         Effect cell is derived per linked risk from the register's
+ *         post-mitigation scores ("R1: High -> Low"). A row with a named owner
+ *         AND a due date is "committed". A High residual counts as avoidable —
+ *         making "conditional" derivable — only if its post-mitigation score is
+ *         below High and a committed row covers it; otherwise the gate derives
+ *         true (exit 3 against a declared "conditional") and names the risk.
+ *         Omit an unknown owner or date (rendered "[to be named]" / "[to be
+ *         set]"): never invent one. Unknown risk id, bad kind, bad due or a
+ *         duplicate id is exit 1. Section 5 is this block, never a "table".
  *   {"type":"matrix","title":"Inherent risk","stage":"inherent"|"residual"|"mitigated","source":"<riskRegister id>"}
  *      -- plots the register's risk IDs onto the coloured 3x3 grid.
  *   {"type":"complianceMap","regime":"us-co","title":"...",         // regime optional but
@@ -298,6 +335,7 @@ const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   HeadingLevel, AlignmentType, WidthType, BorderStyle, ShadingType,
   Header, Footer, PageNumber, VerticalAlign,
+  ExternalHyperlink, InternalHyperlink, Bookmark,
 } = D;
 
 // ---------------------------------------------------------------- risk matrix
@@ -562,6 +600,8 @@ function scanNarrative(blocks) {
     }
     if (b.type === 'complianceMap') rowsOf(b).forEach((r, j) =>
       ['element', 'note'].forEach(k => visit(str(r[k]), `${at} (complianceMap) row ${j + 1}`)));
+    if (b.type === 'mitigations') rowsOf(b).forEach((r, j) =>
+      ['measure', 'effect'].forEach(k => visit(str(r[k]), `${at} (mitigations) row ${j + 1}`)));
     if (b.type === 'noticeCheck') rowsOf(b).forEach((r, j) =>
       ['commitment', 'processing', 'action'].forEach(k => visit(str(r[k]), `${at} (noticeCheck) row ${j + 1}`)));
   });
@@ -671,25 +711,77 @@ function sectionMatches(sec, h) {
 // ---------------------------------------------------------------- primitives
 const FONT = 'Calibri';
 
+// Text runs for manifest-authored prose. With o.link, every http(s) URL in the
+// text becomes a live hyperlink (v5.0): Appendix A is a list of sources a
+// reviewer is told to verify, and a URL that cannot be clicked does not get
+// checked. Only http and https are ever linked, and only where the candidate
+// parses as a URL — any other scheme stays inert text. Linking is opt-in per
+// call site (body prose, bullets, table bodies): the cover, header and footer
+// never carry links.
+const URL_CANDIDATE = /https?:\/\/[^\s<>"']+/g;
+function runs(text, o = {}) {
+  const s = txt(text, o.ctx);
+  const base = { font: FONT, size: o.size || 22, bold: !!o.bold, italics: !!o.italic, color: o.color };
+  if (!o.link) return [new TextRun({ ...base, text: s })];
+  const out = [];
+  let last = 0;
+  for (const hit of s.matchAll(URL_CANDIDATE)) {
+    // Sentence punctuation after a URL is prose, not part of the address.
+    const url = hit[0].replace(/[.,;:!?)\]]+$/, '');
+    let ok = false;
+    try { const u = new URL(url); ok = (u.protocol === 'http:' || u.protocol === 'https:') && u.hostname.includes('.'); } catch (e) { /* not a URL */ }
+    if (!ok) continue;
+    if (hit.index > last) out.push(new TextRun({ ...base, text: s.slice(last, hit.index) }));
+    out.push(new ExternalHyperlink({
+      link: url,
+      children: [new TextRun({ ...base, text: url, color: '0563C1', underline: {} })],
+    }));
+    last = hit.index + url.length;
+  }
+  if (last < s.length || !out.length) out.push(new TextRun({ ...base, text: s.slice(last) }));
+  return out;
+}
+
 function p(text, opts = {}) {
   return new Paragraph({
     alignment: opts.align,
     spacing: { after: opts.after === undefined ? 140 : opts.after, line: 276 },
-    children: [new TextRun({
-      text: txt(text, opts.ctx),
-      font: FONT, size: opts.size || 22,
-      bold: !!opts.bold, italics: !!opts.italic, color: opts.color,
-    })],
+    children: runs(text, opts),
   });
 }
 
-function heading(text, level) {
+// "anchor" (set only when the contents list is on) wraps the heading text in
+// a bookmark the contents entry links to.
+function heading(text, level, anchor) {
   const map = { 1: HeadingLevel.HEADING_1, 2: HeadingLevel.HEADING_2, 3: HeadingLevel.HEADING_3 };
+  const run = new TextRun({ text: txt(text, 'heading'), font: FONT, bold: true, size: level === 1 ? 28 : 24, color: '1F3864' });
   return new Paragraph({
     heading: own(map, level) || HeadingLevel.HEADING_2, // own(): a "__proto__" level must not resolve to a style id
     spacing: { before: level === 1 ? 320 : 240, after: 140 },
-    children: [new TextRun({ text: txt(text, 'heading'), font: FONT, bold: true, size: level === 1 ? 28 : 24, color: '1F3864' })],
+    children: [anchor ? new Bookmark({ id: anchor, children: [run] }) : run],
   });
+}
+
+// Contents list (v5.0). Static, builder-generated entries linking to heading
+// bookmarks — not a Word TOC field: a field renders empty until the reader
+// accepts an "update fields?" prompt (and never in most viewers), which is the
+// wrong first impression for a document whose first reader is a DPO deciding
+// whether to trust it. No page numbers, for the same reason.
+function contentsList(entries) {
+  const out = [new Paragraph({
+    spacing: { after: 160 },
+    children: [new TextRun({ text: 'CONTENTS', font: FONT, bold: true, size: 28, color: '1F3864' })],
+  })];
+  entries.forEach(e => out.push(new Paragraph({
+    indent: e.level === 1 ? undefined : { left: 360 },
+    spacing: { before: e.level === 1 ? 80 : 0, after: 30 },
+    children: [new InternalHyperlink({
+      anchor: e.anchor,
+      children: [new TextRun({ text: e.text, font: FONT, size: e.level === 1 ? 21 : 19, bold: e.level === 1, color: '1F3864' })],
+    })],
+  })));
+  out.push(new Paragraph({ children: [new (D.PageBreak)()] }));
+  return out;
 }
 
 function cell(text, opts = {}) {
@@ -702,10 +794,7 @@ function cell(text, opts = {}) {
       new Paragraph({
         alignment: opts.align,
         spacing: { after: 0 },
-        children: [new TextRun({
-          text: txt(t, opts.ctx || 'table cell'), font: FONT, size: opts.size || 20,
-          bold: !!opts.bold, color: opts.color,
-        })],
+        children: runs(t, { ctx: opts.ctx || 'table cell', size: opts.size || 20, bold: opts.bold, color: opts.color, link: opts.link }),
       })),
   });
 }
@@ -737,7 +826,7 @@ function dataTable(columns, bodyRows, widths) {
     children: columns.map((c, i) => cell(c, { bold: true, fill: 'D9E2F3', width: w[i] })),
   });
   const body = bodyRows.map(r => new TableRow({
-    children: r.map((v, i) => cell(v === null || v === undefined ? '' : v, { width: w[i] })),
+    children: r.map((v, i) => cell(v === null || v === undefined ? '' : v, { width: w[i], link: true })),
   }));
   return table([head, ...body]);
 }
@@ -747,27 +836,40 @@ function registerTable(rows) {
   // The post-mitigation column appears only when at least one row scores it —
   // it is the register-level record of the conditional consultation pathway.
   const hasMit = rows.some(r => r.mitigated);
-  const cols = ['ID', 'Risk to data subjects', 'Inherent (L x S)', 'Inherent', 'Controls', 'Residual (L x S)', 'Residual'];
-  const w = hasMit ? [5, 25, 10, 8, 20, 10, 9] : [5, 30, 11, 9, 24, 11, 10];
-  if (hasMit) { cols.push('Post-mitigation'); w.push(13); }
+  // Six columns, not eight (v5.0). The separate "L x S" columns were 9-11% wide
+  // and broke mid-word on A4 ("Inhere|nt", "Mediu|m x High"); each rating cell
+  // now carries its rating on the first line and the scores beneath it.
+  const cols = ['ID', 'Risk to data subjects', 'Inherent', 'Existing / planned controls', 'Residual'];
+  const w = hasMit ? [5, 25, 14, 25, 14] : [5, 31, 15, 34, 15];
+  if (hasMit) { cols.push('Post-mitigation'); w.push(17); }
   const head = new TableRow({
     tableHeader: true,
     children: cols.map((c, i) => cell(c, { bold: true, fill: 'D9E2F3', width: w[i] })),
+  });
+  const rated = (rating, L, S, width, star) => new TableCell({
+    width: { size: width, type: WidthType.PERCENTAGE },
+    shading: { type: ShadingType.CLEAR, fill: RATING_STYLE[rating].fill, color: 'auto' },
+    verticalAlign: VerticalAlign.CENTER,
+    margins: { top: 80, bottom: 80, left: 110, right: 110 },
+    children: [
+      new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 },
+        children: [new TextRun({ text: rating + (star ? ' *' : ''), font: FONT, size: 20, bold: true, color: RATING_STYLE[rating].color })] }),
+      new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0 },
+        children: [new TextRun({ text: `${L} x ${S}`, font: FONT, size: 16, color: RATING_STYLE[rating].color })] }),
+    ],
   });
   const body = rows.map(r => {
     const cells = [
       cell(r.id, { width: w[0], bold: true }),
       cell(r.risk, { width: w[1] }),
-      cell(`${r.iL} x ${r.iS}`, { width: w[2], align: AlignmentType.CENTER }),
-      cell(r.inherent, { width: w[3], align: AlignmentType.CENTER, bold: true, ...RATING_STYLE[r.inherent] }),
-      cell(r.controls, { width: w[4] }),
-      cell(`${r.rL} x ${r.rS}`, { width: w[5], align: AlignmentType.CENTER }),
-      cell(r.residual + (r.art36 ? ' *' : ''), { width: w[6], align: AlignmentType.CENTER, bold: true, ...RATING_STYLE[r.residual] }),
+      rated(r.inherent, r.iL, r.iS, w[2], false),
+      cell(r.controls, { width: w[3] }),
+      rated(r.residual, r.rL, r.rS, w[4], r.art36),
     ];
     if (hasMit) {
       cells.push(r.mitigated
-        ? cell(`${r.mL} x ${r.mS} = ${r.mitigated}`, { width: w[7], align: AlignmentType.CENTER, bold: true, ...RATING_STYLE[r.mitigated] })
-        : cell('—', { width: w[7], align: AlignmentType.CENTER }));
+        ? cell(`${r.mL} x ${r.mS} = ${r.mitigated}`, { width: w[5], align: AlignmentType.CENTER, bold: true, ...RATING_STYLE[r.mitigated] })
+        : cell('\u2014', { width: w[5], align: AlignmentType.CENTER }));
     }
     return new TableRow({ children: cells });
   });
@@ -871,6 +973,42 @@ function coverPage(m, jur) {
   return out;
 }
 
+// Mitigation vocabulary and commitment test (see the mitigations block).
+const MITIGATION_KINDS = ['Technical', 'Organizational', 'Contractual', 'Transparency'];
+// "pre-launch" is the one non-date commitment: Art. 36(1)'s own condition is
+// that the measure is in place before processing commences, and a controller
+// with no launch date fixed can still commit to exactly that.
+const PRE_LAUNCH = 'pre-launch';
+// An owner is named when it identifies a function or person: not empty, not a
+// bare placeholder ("[name]", "TBD"). "CISO [name]" is named — the function is.
+const OWNER_PLACEHOLDER = /^(\[[^\]]*\]|tb[dca]|to be (named|completed|confirmed|determined|decided|assigned)|n\/?a|none|unknown|unassigned|[?_.\u2014-]+)$/i;
+function ownerNamed(s) { return !!s && !OWNER_PLACEHOLDER.test(s.trim()); }
+
+// Output tiers (v5.0). The tier sets the document's weight to the risk: a
+// screening memo answers "is a DPIA required?", the standard tier is the
+// DPO-led DPIA most processing needs, and the full tier is the complete
+// template. Budgets are words of manifest-authored text; exceeding one warns.
+const TIERS = {
+  screening: { budget: 1000, docTitle: 'DPIA SCREENING ASSESSMENT', toc: false },
+  standard:  { budget: 4000, toc: false },
+  full:      { budget: null, toc: true },
+};
+function manifestWords(blocks) {
+  const parts = [];
+  const add = (v) => { if (typeof v === 'string' || typeof v === 'number') parts.push(String(v)); };
+  (blocks || []).forEach(b => {
+    if (!b || typeof b !== 'object') return;
+    add(b.text);
+    if (Array.isArray(b.items)) b.items.forEach(add);
+    if (b.notes && typeof b.notes === 'object') Object.values(b.notes).forEach(add);
+    (Array.isArray(b.rows) ? b.rows : []).forEach(r => {
+      if (Array.isArray(r)) r.forEach(add);
+      else if (r && typeof r === 'object') ['risk', 'controls', 'measure', 'effect', 'element', 'note', 'commitment', 'processing', 'action'].forEach(k => add(r[k]));
+    });
+  });
+  return parts.join(' ').split(/\s+/).filter(Boolean).length;
+}
+
 const GENERATION_NOTICE = 'AI-GENERATED DRAFT — produced by the dpia-generator skill.';
 
 // The header default is posture-derived (v4.2), like the footer's reviewer
@@ -893,7 +1031,9 @@ function headerTextOf(m) {
   return m.counsel ? WORK_PRODUCT_HEADER : 'CONFIDENTIAL \u2014 DRAFT FOR DPO REVIEW';
 }
 function docTitleOf(m) {
-  return m.docTitle ? String(m.docTitle) : 'DATA PROTECTION IMPACT ASSESSMENT';
+  if (m.docTitle) return String(m.docTitle);
+  const tier = own(TIERS, m.tier);
+  return (tier && tier.docTitle) || 'DATA PROTECTION IMPACT ASSESSMENT';
 }
 
 // The footer's reviewer phrase follows the document's posture rather than a
@@ -920,6 +1060,10 @@ function build(manifest, state) {
   const registers = Object.create(null); // null-proto: register ids come from the manifest
   const footnotes = []; // register footnote slots, worded after every register is resolved
   const children = coverPage(manifest, state.jurisdictions || ['eu-gdpr']);
+  const coverLen = children.length;
+  const mitigationsBy = Object.create(null); // register id -> resolved mitigation rows
+  const mitigationIds = new Set();
+  const tocEntries = [];
 
   (manifest.blocks || []).forEach((b, i) => {
     // Same fail-cleanly contract as the row guards: a null (or mis-typed) entry
@@ -940,17 +1084,26 @@ function build(manifest, state) {
         if (b.level !== undefined && b.level !== null && ![1, 2, 3].includes(b.level)) {
           fail(1, `${ctx}: "level" must be 1, 2 or 3, got ${JSON.stringify(b.level)}`);
         }
-        children.push(heading(b.text, b.level || 2)); break;
+        {
+          const level = b.level || 2;
+          let anchor;
+          if (state.toc && level <= 2) {
+            anchor = `sec_${tocEntries.length + 1}`;
+            tocEntries.push({ anchor, level, text: txt(b.text, 'heading') });
+          }
+          children.push(heading(b.text, level, anchor));
+        }
+        break;
       case 'para':
         if (b.text === undefined || b.text === null) fail(1, `${ctx}: needs "text"`);
-        children.push(p(b.text, { italic: b.italic, ctx })); break;
+        children.push(p(b.text, { italic: b.italic, ctx, link: true })); break;
       case 'bullets':
         if (b.items !== undefined && !Array.isArray(b.items)) fail(1, `${ctx}: "items" must be an array of text`);
         (b.items || []).forEach((it, j) => {
           if (it === undefined || it === null) fail(1, `${ctx} item ${j + 1}: bullet items must be text, got ${it === null ? 'null' : 'undefined'}`);
           children.push(new Paragraph({
             bullet: { level: 0 }, spacing: { after: 80, line: 276 },
-            children: [new TextRun({ text: txt(it, `${ctx} item ${j + 1}`), font: FONT, size: 22 })],
+            children: runs(it, { ctx: `${ctx} item ${j + 1}`, link: true }),
           }));
         }); break;
       case 'table':
@@ -986,13 +1139,13 @@ function build(manifest, state) {
           // after mitigation, keeps consultation unconditional. Only when every
           // High row falls below High post-mitigation is the conditional
           // pathway available.
-          const unmitigatedHigh = resolved.some(r => r.art36 && (!r.mitigated || r.mitigated === 'High'));
-          if (unmitigatedHigh) state.highMitigated = true;
-          // The footnote is worded once every register is resolved (below the
-          // loop): whether consultation is avoidable is a document-wide fact,
-          // and one register must not say "not required once mitigated" while
+          // pathway available — and (v5.0) only when each of those rows is
+          // covered by a committed "mitigations" row. Both are decided below
+          // the loop, once every register and mitigations block is resolved:
+          // whether consultation is avoidable is a document-wide fact, and one
+          // register must not say "not required once mitigated" while
           // another's unmitigable High residual requires it.
-          footnotes.push({ at: children.length, unmitigatedHigh });
+          footnotes.push({ at: children.length, regId });
           children.push(null);
         }
         children.push(p('', { after: 120 }));
@@ -1174,6 +1327,70 @@ function build(manifest, state) {
         children.push(p('', { after: 120 }));
         break;
       }
+      case 'mitigations': {
+        // Section 5 as a computed block (v5.0). A hand-authored mitigation
+        // table could promise "R2 High to Low" beside a register that never
+        // scored it, and the conditional-consultation conclusion could be
+        // declared with no mitigation behind it at all. Rows here are keyed to
+        // register risk ids, the Effect column is derived from the register's
+        // own post-mitigation scores, and a row counts as COMMITTED only with
+        // a named owner and a due date — which is what the conclusion gate
+        // requires before a High residual may be treated as avoidable.
+        if (!Array.isArray(b.rows) || !b.rows.length) fail(1, `${ctx}: needs non-empty "rows"`);
+        const srcId = b.source === undefined || b.source === null || b.source === '' ? 'default' : txt(b.source, `${ctx} "source"`);
+        const src = own(registers, srcId);
+        if (!src) fail(1, `${ctx}: no riskRegister named "${srcId}" appears before this block`);
+        const opt = (r, k, rctx) => (r[k] === undefined || r[k] === null) ? '' : txt(r[k], `${rctx} "${k}"`).trim();
+        const rows = b.rows.map((r, j) => {
+          const rctx = `${ctx} row ${j + 1}`;
+          rowObject(r, rctx);
+          const id = opt(r, 'id', rctx) || `M${mitigationIds.size + 1}`;
+          if (mitigationIds.has(id)) fail(1, `${rctx}: mitigation id "${id}" is used by an earlier row — each mitigation needs a unique "id"`);
+          mitigationIds.add(id);
+          const measure = opt(r, 'measure', rctx);
+          if (!measure) fail(1, `${rctx} (${id}): needs "measure" — the specific action to be taken`);
+          const kindIn = opt(r, 'kind', rctx);
+          const kind = MITIGATION_KINDS.find(k => k.toLowerCase() === kindIn.toLowerCase());
+          if (!kind) fail(1, `${rctx} (${id}): "kind" must be ${MITIGATION_KINDS.join('|')}, got ${JSON.stringify(kindIn)}`);
+          if (!Array.isArray(r.risks) || !r.risks.length) fail(1, `${rctx} (${id}): "risks" must list at least one risk id from register "${srcId}"`);
+          const risks = r.risks.map(x => txt(x, `${rctx} "risks"`));
+          risks.forEach(x => {
+            if (!src.some(rr => rr.id === x)) fail(1, `${rctx} (${id}): risk "${x}" is not a row of register "${srcId}" — a mitigation must address a risk the register actually carries`);
+          });
+          const owner = opt(r, 'owner', rctx);
+          const due = opt(r, 'due', rctx);
+          const dueOk = due === PRE_LAUNCH || isRealDate(due);
+          if (due && !dueOk) fail(1, `${rctx} (${id}): "due" must be a real YYYY-MM-DD date or "${PRE_LAUNCH}", got ${JSON.stringify(due)}. Omit it where the controller has not given one — never invent a date`);
+          return { id, measure, kind, risks, owner, due, effect: opt(r, 'effect', rctx),
+                   committed: ownerNamed(owner) && dueOk };
+        });
+        mitigationsBy[srcId] = (mitigationsBy[srcId] || []).concat(rows);
+        const w = [6, 30, 16, 8, 14, 12, 14];
+        const cols = ['ID', 'Mitigation', 'Type', 'Risks', 'Owner', 'Due', 'Effect'];
+        const head = new TableRow({
+          tableHeader: true,
+          children: cols.map((c, k) => cell(c, { bold: true, fill: 'D9E2F3', width: w[k] })),
+        });
+        const body = rows.map(r => {
+          const derived = r.risks.map(x => src.find(rr => rr.id === x))
+            .filter(rr => rr.mitigated)
+            .map(rr => `${rr.id}: ${rr.residual} \u2192 ${rr.mitigated}`);
+          const effect = derived.concat(r.effect ? [r.effect] : []);
+          return new TableRow({ children: [
+            cell(r.id, { width: w[0], bold: true }),
+            cell(r.measure, { width: w[1], link: true }),
+            cell(r.kind, { width: w[2] }),
+            cell(r.risks.join(', '), { width: w[3] }),
+            cell(r.owner || '[to be named]', { width: w[4] }),
+            cell(r.due === PRE_LAUNCH ? 'Before processing starts' : (r.due || '[to be set]'), { width: w[5] }),
+            cell(effect.length ? effect : '\u2014', { width: w[6] }),
+          ] });
+        });
+        if (b.title) children.push(p(b.title, { bold: true, after: 100 }));
+        children.push(table([head, ...body]));
+        children.push(p('', { after: 120 }));
+        break;
+      }
       case 'signature': {
         // A null cell renders empty, matching dataTable's contract — never the
         // literal word "null" in a signature line.
@@ -1207,6 +1424,34 @@ function build(manifest, state) {
     : consultNotes.slice(0, -1).join(', ') + ', and ' + consultNotes[consultNotes.length - 1];
   const verb = consultNotes.length > 1 ? 'are' : 'is';
   const concluded = consultNotes.length > 1 ? 'those consultations have' : 'that consultation has';
+  // Mitigation commitment (v5.0). A High residual is avoidable only if it is
+  // scored below High post-mitigation AND a mitigations row with a named owner
+  // and a due date covers it. A score with nobody answerable for it is a hope,
+  // not a measure "taken by the controller" in the sense of Art. 36(1).
+  state.uncommitted = [];
+  footnotes.forEach(fn => {
+    const mits = mitigationsBy[fn.regId] || [];
+    fn.unmitigatedHigh = false;
+    registers[fn.regId].forEach(r => {
+      if (!r.art36) return;
+      if (!r.mitigated || r.mitigated === 'High') { fn.unmitigatedHigh = true; return; }
+      if (!mits.some(x => x.committed && x.risks.includes(r.id))) {
+        fn.unmitigatedHigh = true;
+        state.uncommitted.push(r.id);
+      }
+    });
+    if (fn.unmitigatedHigh) state.highMitigated = true;
+  });
+  // Residuals that Section 5 says nothing about. Not a defect — a Medium may
+  // be accepted — but the acceptance should be a decision someone can see.
+  Object.keys(mitigationsBy).forEach(regId => {
+    const bare = registers[regId]
+      .filter(r => r.residual !== 'Low' && !mitigationsBy[regId].some(x => x.risks.includes(r.id)))
+      .map(r => `${r.id} (${r.residual})`);
+    if (bare.length) {
+      process.stderr.write(`build_dpia: note \u2014 no mitigations row addresses ${bare.join(', ')}. Either add one or record the residual as an accepted risk in the conclusion.\n`);
+    }
+  });
   const conditionalDoc = !state.highMitigated; // every High residual in every register is mitigable
   footnotes.forEach(({ at, unmitigatedHigh }) => {
     let footnote;
@@ -1222,6 +1467,10 @@ function build(manifest, state) {
     }
     children[at] = p(footnote, { italic: true, size: 18 });
   });
+
+  // Contents list goes in after the cover — last, so the footnote slots above
+  // keep their indices.
+  if (state.toc && tocEntries.length) children.splice(coverLen, 0, ...contentsList(tocEntries));
 
   return new Document({
     creator: 'dpia-generator (AI-generated draft)',
@@ -1313,6 +1562,12 @@ function main() {
   if (m.statusOptions !== undefined && m.statusOptions !== null &&
       (!Array.isArray(m.statusOptions) || m.statusOptions.some(s => typeof s !== 'string'))) {
     fail(1, 'manifest: "statusOptions" must be an array of strings');
+  }
+  if (m.tier !== undefined && m.tier !== null && !own(TIERS, m.tier)) {
+    fail(1, `manifest: "tier" must be ${Object.keys(TIERS).join('|')}, got ${JSON.stringify(m.tier)}`);
+  }
+  if (m.toc !== undefined && m.toc !== null && typeof m.toc !== 'boolean') {
+    fail(1, `manifest: "toc" must be true or false, got ${JSON.stringify(m.toc)}`);
   }
   if (!Array.isArray(m.blocks)) {
     fail(1, `manifest: "blocks" is required and must be an array of block objects, got ${m.blocks === undefined ? 'nothing' : m.blocks === null ? 'null' : typeof m.blocks}`);
@@ -1498,8 +1753,26 @@ function main() {
     });
   }
 
-  const state = { highResidual: false, highMitigated: false, jurisdictions: jur, conclusions: rc };
+  const tier = own(TIERS, m.tier) || null;
+  const state = { highResidual: false, highMitigated: false, jurisdictions: jur, conclusions: rc,
+                  toc: typeof m.toc === 'boolean' ? m.toc : !!(tier && tier.toc) };
   const doc = build(m, state);
+
+  // ---- Tier gates -----------------------------------------------------------
+  // A screening memo answers one question — is a full assessment required? A
+  // High residual answers it: yes. Shipping that as a two-page memo would put
+  // an Art. 36-grade risk in the lightest document this skill produces.
+  if (m.tier === 'screening' && state.highResidual) {
+    fail(1, 'manifest: "tier" is "screening" but a residual risk rates High. A screening memo cannot carry a High ' +
+            'residual: escalate to the standard or full tier and assess it properly. Never lower the score to keep the short form.');
+  }
+  if (tier && tier.budget) {
+    const words = manifestWords(m.blocks);
+    if (words > tier.budget) {
+      process.stderr.write(`build_dpia: WARNING \u2014 ${words} words of manifest text exceeds the ${m.tier} tier's ${tier.budget}-word budget. ` +
+        'Cut restatement and boilerplate before delivering, or move to the next tier if the processing genuinely needs the room.\n');
+    }
+  }
 
   // Tri-state consultation conclusion (see the conditional-consultation note in
   // the header): false — no High residual; 'conditional' — every High residual
@@ -1535,10 +1808,12 @@ function main() {
       if (def.derive) {
         const expected = def.derive(state);
         if (declared !== expected) {
-          const derivedWhy = expected === true
+          const derivedWhy = expected === true && declared === 'conditional' && state.uncommitted.length
+            ? `the post-mitigation score for ${state.uncommitted.join(', ')} is not backed by a "mitigations" row that names an owner and a due date (a real date, or "${PRE_LAUNCH}") — an uncommitted mitigation does not make consultation avoidable. Commit it with facts the controller has actually given, or declare consultation required; never invent an owner or a date`
+            : expected === true
             ? 'at least one High residual has no post-mitigation score below High'
             : expected === 'conditional'
-              ? 'every High residual falls below High once the Section 5 mitigations are implemented — consultation is avoidable, so declare "conditional"'
+              ? 'every High residual falls below High once the committed Section 5 mitigations are implemented — consultation is avoidable, so declare "conditional"'
               : 'no residual risk rates High';
           fail(3, 'ARTICLE 36 CONCLUSION GATE FAILED (exit 3) — do not deliver:\n  ' +
             `[${code}] manifest declares ${def.conclusionKey}=${JSON.stringify(declared)}, but the register derives ${JSON.stringify(expected)} (${derivedWhy}).\n  ` +

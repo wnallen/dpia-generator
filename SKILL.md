@@ -5,10 +5,10 @@ description: >-
   jurisdiction's equivalent for a new or modified processing. Triggers: "run a DPIA on", "assess privacy risk
   for", "is this Article 35 / high risk?", "need a Colorado data protection assessment / LGPD RIPD / PIPL
   PIPIA / Law 25 PIA?", any new-processing description (tool, vendor, AI feature, monitoring) with a
-  privacy-risk question, or a pasted vendor page with a GDPR/ICO/CNIL/EDPB/CPPA/ANPD question. Also "index our
-  privacy notice" — a portable notice profile later runs check for policy drift. Use even without the word
-  "DPIA". Produces a Word privacy assessment draft: necessity/proportionality, 3×3 risk matrix,
-  mitigations, Art. 36-and-analog flags, jurisdictional divergence. Do NOT use for the regulatory landscape of
+  privacy-risk question, or a pasted vendor page with a GDPR/ICO/CNIL/CPPA question. Also "index our
+  privacy notice" — indexed once, later runs check policy drift. Use even without the word
+  "DPIA". Produces a risk-scaled Word draft (screening memo, standard or full): necessity/proportionality,
+  3×3 risk matrix, mitigations, Art. 36-and-analog flags, jurisdictional divergence. Do NOT use for the regulatory landscape of
   a named product with no processing to assess (product-regulatory-scan), a category-level tech-law sweep
   (tech-law-radar), or reviewing a DPA or vendor agreement (b2b-supplier-redline).
 ---
@@ -110,6 +110,26 @@ No profile is the prior posture, unchanged: ask for the notice in the Step 0 int
 
 ---
 
+## Step 0.7 — Choose the Output Tier
+
+Length is a risk decision, not a default. A twenty-page assessment of a visitor sign-in tablet hides the one sentence the DPO needs; a two-page note on automated credit scoring hides the analysis a regulator will ask for. Derive the tier from the facts — never ask — set it as the manifest's top-level `"tier"`, and state it in the delivery summary as a correctable assumption.
+
+| Tier | Use when | Shape | Word budget |
+|---|---|---|---|
+| `screening` | The user asks a threshold question ("do we need a DPIA for…"), or the Step 0 screen finds no trigger in any applicable regime and no risk plausibly rates High after controls | Screening memo, 1–3 pages: conclusion, the processing, the screen, risks noted, what would change the answer | 1,000 |
+| `standard` | The default. DPO-led, GDPR-family scope (EU, UK, or both), no counsel named, no producible or filed record | Decision first, Sections 1–7 collapsed to what the decision needs, one matrix, sources appendix; 5–8 pages | 4,000 |
+| `full` | Any of: counsel is named; a non-GDPR or producible regime applies; three or more regimes; a High residual with no committed mitigation, or any filing; the user asks for the complete or regulator-ready document | The whole `references/output-template.md` structure, with a contents list | none |
+
+Three rules keep the tiers honest:
+
+- **A screen that finds a trigger does not stop at the memo.** Continue to the standard tier in the same run and say so. The builder refuses a `screening` manifest whose register carries a High residual (exit 1).
+- **The tier scales the document, never the analysis.** Steps 0–4 run in full at every tier: the analog is still pulled, every risk is still scored, every gate still applies. What shrinks is what is written down.
+- **The budget is a builder warning, not a target.** Over budget, the builder prints `WARNING` on stderr: cut and rebuild, or move up a tier if the processing needs the room. Do not pad to reach a budget.
+
+Each tier has a golden manifest in `examples/` that builds clean in CI. Start the manifest from the one matching the tier (Step 5).
+
+---
+
 ## Step 1 — Pull a Real Public DPIA Analog as a Reference
 
 **This step is mandatory.** A DPIA reasoned from scratch is markedly weaker than one that cites and adapts a close analog published by a supervisory authority or a regulated entity. It also signals to a reviewing DPO or regulator that the analysis is anchored in the supervisory authority's own expectations rather than the controller's preferences.
@@ -118,7 +138,9 @@ Workflow:
 
 1. **Classify the processing functionally** — e.g., "AI-powered HR screening", "workplace biometric identification", "EU-to-US SaaS transfer with US sub-processor", "live facial recognition by a private actor", "child-directed online service". Be precise: the more specific the classification, the closer the available analog.
 
-2. **Consult `references/published-dpias.md`** first — read its index table (the top ~30 lines), then only the section the classification points to; it catalogues published DPIAs and binding DPA decisions with the precise URL and what each is good for. If a directly relevant analog is listed, use it.
+2. **Read the analog card first.** `references/analogs/README.md` indexes eight distilled cards covering the commonest processing types (AI assistant, SaaS vendor, workplace biometrics, employee monitoring, CCTV, marketing profiling, generative-AI chatbot, automated scoring). Where one fits, read that single card: it gives the risks the source identified, the controls it accepted, its outcome wording, what it criticised, and page pinpoints — enough for the analog step to do its job with no network. Follow the card rules in that README: cite the source, never the card; re-fetch and confirm when the run can; carry the card's read date and tag into Appendix A when it cannot; never copy a card's ratings — they are the source's, on the source's facts.
+
+   **Then consult `references/published-dpias.md`** where no card fits or a second analog is needed — read its index table (the top ~35 lines), then only the section the classification points to; it catalogues published DPIAs and binding DPA decisions with the precise URL and what each is good for. If a directly relevant analog is listed, use it.
 
 3. **If nothing in the catalog fits, web-search and web-fetch.** Search for "[functional classification] DPIA published ICO" or "[CNIL / AEPD / Garante / EDPB / DPC] [processing type] decision" or "[processing type] DPIA template ICO sample". Prefer, in order: (a) DPAs' own published sample DPIAs, (b) DPA enforcement decisions and opinions on the processing type, (c) published DPIAs from regulated entities (police, government departments, NHS trusts), (d) EDPB guidelines and opinions on the processing type.
 
@@ -135,6 +157,7 @@ Do not skip this step on the assumption that you can reason it out: "we consider
 Tag every citation in the DPIA with where it came from. Citations with `verify` tags carry higher fabrication risk and should be checked first by the reviewing attorney. Never strip or collapse the tags:
 
 - `[regulator site]` — fetched directly from the supervisory authority (ico.org.uk, cnil.fr, edpb.europa.eu)
+- `[publisher site]` — a published DPIA or report fetched directly from the body that published it (e.g. a SURF DPIA at surf.nl). Good evidence of what that document says; not a regulator's view, and never upgraded to `[regulator site]`
 - `[official publication]` — EUR-Lex, national gazettes, court registries
 - `[web search — verify]` — surfaced via web search but not from a primary source; needs primary-source check before relying
 - `[model knowledge — verify]` — recalled from training data without an active fetch; treat as the highest fabrication-risk category
@@ -184,7 +207,7 @@ For each identified risk:
 6. **List the existing or planned controls** that address this risk specifically.
 7. **Score residual likelihood and residual severity** after controls.
 8. **Record the residual risk rating** in matrix terms.
-9. **For any High residual, additionally score the post-mitigation residual** — the rating expected once Section 5's recommended mitigations (with named owners and dates) are implemented. Manifest fields `mitigatedLikelihood`/`mitigatedSeverity`; same rubric, per `references/risk-matrix.md`. This is what makes a *conditional* consultation conclusion derivable instead of an unconditional "required" — score it only for mitigations concrete enough to commit to.
+9. **For any High residual — and any other risk where a Section 5 mitigation is claimed to change the rating — additionally score the post-mitigation residual** — the rating expected once Section 5's recommended mitigations (with named owners and dates) are implemented. Manifest fields `mitigatedLikelihood`/`mitigatedSeverity`; same rubric, per `references/risk-matrix.md`. This is what makes a *conditional* consultation conclusion derivable instead of an unconditional "required" — score it only for mitigations concrete enough to commit to.
 
 Identify at minimum the three CNIL feared events (illegitimate access, unwanted modification, disappearance). Add bespoke risks driven by the processing type — for AI/ML, that includes bias, opacity, and training-data leakage; for biometrics, that includes irrevocability and special-category sensitivity; for cross-border transfers, that includes foreign government access.
 
@@ -203,11 +226,17 @@ For each risk that remains Medium or High after controls, recommend additional m
 - **Contractual controls** (DPA terms, Standard Contractual Clauses, audit rights, sub-processor consent, breach notification timing, AI training prohibitions, deletion warranties)
 - **Transparency / data subject controls** (notice updates, opt-outs, human review channels for automated decisions, data subject access workflow)
 
+**Section 5 is a `mitigations` block, never a hand-authored `table`.** Each row names the measure, its type (one of the four above), the register risk IDs it addresses, an owner and a due date. The builder checks every risk ID against the register, derives the "Effect" cell from the register's own post-mitigation scores (so the table cannot claim a reduction the register does not show), and prints a note for any Medium or High residual that no row addresses.
+
+**Commitment gate.** A row is *committed* only when it names an owner — a role or function the user supplied or that plainly exists in the facts — and a due date: a real `YYYY-MM-DD`, or `"pre-launch"` where the measure must be in place before processing starts. **Never invent an owner or a date to pass the gate.** An unknown owner is left out (the cell renders `[to be named]`), the row is uncommitted, and the point goes to Appendix B. The consequence is deliberate: a High residual whose mitigation nobody owns stays unconditionally High.
+
 ### Regulator-Engagement Flags (Article 36 and its analogs)
 
 If any residual risk rates **High**, the DPIA must trigger an Article 36 prior consultation flag: the controller cannot proceed with the processing without consulting the competent supervisory authority. The trigger is the rating, not the corner cell — a Medium likelihood × High severity residual rates High and engages Art. 36 exactly as High × High does. The builder marks every High-rated residual row with `*` and warns if the cover-page status does not reflect it. State the flag prominently in the executive summary. Note that the UK equivalent obligation under UK GDPR Art. 36 (consultation with the Information Commission, formerly the ICO) still applies even after the Data (Use and Access) Act 2025 — flag UK / EU divergence where the analysis would differ (see `references/jurisdictions/uk-gdpr.md`).
 
 **The conditional pathway (pragmatic default where available).** Art. 36(1) keys to high risk *in the absence of mitigating measures*. Where every High residual carries a post-mitigation score below High (Step 3, item 9), do not state consultation as unconditionally required — declare the conclusion `"conditional"` and say what it means: *"Prior consultation is required only if the controller proceeds without implementing the Section 5 mitigations; with those mitigations implemented before processing commences, consultation is not required."* The builder derives the tri-state answer (true / false / conditional) from the register and gates the declaration, so the conditional route is available exactly when the scores support it — never as a drafting preference. Where any High residual has no committed mitigation that brings it below High, the unconditional flag stands.
+
+**Conditional requires commitment.** The builder accepts `"conditional"` only where every High residual has a post-mitigation score below High *and* is covered by a committed `mitigations` row. Otherwise it derives `true` and stops with exit 3, naming the risk. Resolve that by getting the owner and date from the user, or by declaring consultation required — never by filling in a plausible name.
 
 If residual risk is **Medium**, recommend internal DPO consultation and a defined re-review cadence (typically annual or on material change).
 
@@ -219,7 +248,9 @@ If residual risk is **Medium**, recommend internal DPO consultation and a define
 
 Read `references/output-template.md` for the DPIA's exact section structure and its template → manifest mapping table. You are not writing document code, so do not read `/mnt/skills/public/docx/SKILL.md` as a matter of course — the builder already encodes the docx-js patterns and runs the validator itself. Not even on exit 2: the builder has removed the failed file, so there is nothing to repair by hand.
 
-The output is a Word document saved to `/mnt/user-data/outputs/`, named `[prefix]_[SystemName]_[YYYY-MM-DD].docx` where the prefix is the document title's initials — the default title yields the historical `DPIA_`, a Colorado "DATA PROTECTION ASSESSMENT" yields `DPA_`. The section structure (cover page, cover note with the applicable-regimes table, executive summary, Sections 1–7 including §1.10, Appendices A–C) is fixed by `references/output-template.md`, which you have already read for this step; it is not repeated here.
+The output is a Word document saved to `/mnt/user-data/outputs/`, named `[prefix]_[SystemName]_[YYYY-MM-DD].docx` where the prefix is the document title's initials — the default title yields the historical `DPIA_`, a Colorado "DATA PROTECTION ASSESSMENT" yields `DPA_`. The section structure is fixed per tier by `references/output-template.md`, which you have already read for this step: the full tier carries the cover note with the applicable-regimes table, executive summary, Sections 1–7 including §1.10, and Appendices A–C; the standard and screening tiers use the shorter structures set out there. It is not repeated here.
+
+**Start from the tier's golden manifest** — `examples/screening-visitor-sign-in.json`, `examples/standard-ai-assistant.json` or `examples/full-instalment-scoring.json`. Copy its block skeleton and replace every word of content; the examples are fictional and nothing in them is a fact about this processing. They build clean in CI, so a manifest that keeps their shape starts from a known-good structure.
 
 Implementation — **author a JSON manifest and run the bundled builder. Do not hand-write a per-run generator.**
 
@@ -255,6 +286,7 @@ If validation fails (exit 2), the builder has removed the failed file; fix the m
 1. Save the .docx to `/mnt/user-data/outputs/` (both files, on a two-document run, labelled per Step 5). Where that path does not exist in the environment, save to a directory the user named or the working directory (using `DPIA_OUTPUT_ROOTS` to extend the builder's allowlist), and say which in the delivery summary — a moved output is a delivery fact to state, not a silent substitution.
 2. Call `present_files` to make it (or them) downloadable; where the tool is unavailable, state the saved path instead.
 3. In the chat, summarize:
+   - The output tier used and why, as a correctable assumption: "Standard tier — DPO-led, EU-only, no High residual left uncommitted. Say so if you want the full regulator-ready version."
    - Article 35 triggering conclusion (mandatory / prudential)
    - The published DPIA or DPA decision used as the reference analog
    - Top 3 residual risks and their ratings
@@ -275,6 +307,10 @@ This is counsel's work product. That means:
 - **Cite specific GDPR articles, recitals, and guidance.** Art. 35(7)(c), Recital 84, WP248rev01, EDPB Recommendations 01/2020. If you cite a DPA decision or sample DPIA, name it and provide the URL in Appendix A.
 - **Acknowledge weakness candidly.** A DPIA that hides its weak points is a liability. A DPIA that names them and explains why the controller proceeds anyway is a defense.
 - **Distinguish counsel's view from the controller's decision.** "Counsel recommends X; the controller's decision on whether to accept this residual risk is reserved." This is what makes the document attorney-work-product eligible: it is counsel's advice to the client, not corporate policy.
+- **Decision first, in plain words.** The first content page answers three questions in this order: may the controller proceed, on what conditions, and who must do what by when. A reader who stops after that page must still have the decision. Short sentences, active voice, one idea per paragraph, the statutory term once and then ordinary language. Counsel's voice is precise, not ornate.
+- **Tables for facts, prose for reasoning.** Data categories, recipients, risks and measures are tables; necessity and balancing are prose. Never put reasoning in a table cell or a list of facts in a paragraph.
+- **Keep verification noise out of the body in the screening and standard tiers.** Appendix A (or the memo's sources section) carries every citation with its tag. In the body, repeat only the `verify` tags — those are warnings the reader needs at the point of reliance. The full tier tags every citation in place.
+- **Write URLs in full in the sources list.** The builder turns them into links; a bare "see the ICO site" is not a citation.
 - **Never present the document as authored by counsel.** The analytical voice is counsel's-style; the authorship is not. Every output self-identifies as an AI-generated draft of this skill (cover notice, footer, file metadata — builder-owned, not removable), the revision history's initial author is "dpia-generator (AI)", and the sign-off block is where a human reviewer adopts the work. Do not write "prepared by [name]" or otherwise attribute the draft to a person.
 
 ---
@@ -335,7 +371,9 @@ Read these as the task requires; the SKILL.md keeps the workflow lean by pushing
 - `references/legal-framework.md` — Art. 35/36 text, recitals, WP248rev01 nine criteria, mandatory lists (Step 0 screen).
 - `references/risk-matrix.md` — the 3×3 matrix, scoring rubrics, inherent → residual → mitigated, Risk Quality Standards (Step 3).
 - `references/authorities.md` — citation register: Tier A vs. Tier B, the source tags, the live registers, the vendor-terms cite-by-version rule (Step 1, Appendix A). Its currency log lives in `references/currency-log.md` (maintenance only).
-- `references/published-dpias.md` — indexed catalog of real DPIAs and DPA decisions (Step 1; index first).
+- `references/analogs/` — eight distilled analog cards, indexed in its `README.md` with the rules for citing from a card (Step 1; read the matching card before anything else).
+- `references/published-dpias.md` — indexed catalog of real DPIAs and DPA decisions (Step 1; index first, after the card).
+- `examples/` — one golden manifest per tier, built in CI; the starting skeleton for Step 5.
 - `references/jurisdictions/` — one module per non-EU regime on a fixed skeleton (instrument, trigger test, Art. 35(7) crosswalk, risk method, regulator engagement, divergence, privilege posture, sources); each declares its regime code in its opening lines, so list the directory to map codes to files. A regime with no module is **not covered** (coverage fallback); a **volatility banner** means re-search before reliance. `uk-gdpr.md` carries UK divergence.
 - `references/notice-profile.md` — the portable privacy-notice profile: schema, extraction rules, staleness, consumption table (Notice-Profile Mode, Step 0.6).
 - `references/output-template.md` — section structure incl. §1.10, table layouts, template → manifest mapping (Step 5).
@@ -346,9 +384,10 @@ Read these as the task requires; the SKILL.md keeps the workflow lean by pushing
 
 ## Version
 
-Canonical version: **v4.5.3**. `CHANGELOG.md` is the long-form record of every release since v1.0
+Canonical version: **v5.0.0**. `CHANGELOG.md` is the long-form record of every release since v1.0
 and must not contradict this section; only the current release is summarized here, in a few lines.
 
+- **v5.0.0** — Pragmatism release; **breaking**: a `"conditional"` consultation conclusion now needs a `mitigations` block whose rows cover each High residual with a named owner and a due date (exit 3 otherwise), and the risk register renders in six columns. New: output tiers (`screening` memo, `standard`, `full`) with word budgets; the `mitigations` block keyed to risk IDs; eight distilled analog cards in `references/analogs/` so Step 1 works offline; three golden manifests in `examples/` built in CI; a linked contents list on the full tier and live hyperlinks for cited URLs; the `[publisher site]` tag; five commercial sectors added to the catalog; a clarity eval. Suite 119/119. Unchanged: the rating and regulator-conclusion gates, the `REGIMES` registry, every jurisdiction module.
 - **v4.5.3** — 2026-12-13 second delta currency pass with newly reachable US, Canadian, Brazilian, Swiss and APAC portals (four verifiers; suite 100/100; reference text only, no builder change). **US:** Colorado's ADMT rules (4 CCR 904-6) were adopted 2026-11-19, final twenty days after publication; Delaware HB 380 cuts the DPDPA thresholds to 10,000 / 5,000 from 2027-01-01 and adds a profiling impact assessment; the CPPA regulations were OAL-approved 2025-09-22, and the risk-assessment mandate is § 1798.185(a)(14). **Australia:** the Children's Online Privacy Code was registered 2026-12-10, commences 12 months later and adds a mandatory pre-launch PIA. **China:** Order No. 25 was adopted 2026-06-26. **Brazil:** Res. 2/2022 Art. 4's general/specific-criterion structure restated; the high-risk guide was rejected 2026-09-21. **Canada:** C-36's second-reading debate began 2026-11-30. Fourteen entries move to `[official publication]` or `[regulator site]`. See `CHANGELOG.md`.
 - **v4.5.2** — 2026-12-13 fan-out currency pass (five verifiers; suite 100/100; reference text only, no builder change). **UK:** recognised legitimate interests is a separate basis, Art. 6(1)(ea), with no "democratic engagement" condition and no use for solely automated significant decisions; the Information Commission's final ADM guidance issued 2026-12-09 (DPIA mandatory for systematic and extensive ADM); PECR exceptions restated; SI 2026/386 is consequential, not preparatory; regulator-personnel detail removed. **EU:** Regulation (EU) 2026/1744 replaced AI Act Art. 27(4)–(5) — a FRIA may cross-refer to DPIA sections; Recitals 84 and 90 were swapped; WP248 criterion 3 misquoted; Brazil adequacy took effect 2026-01-26; EDPB finals still not issued. **Screening:** Chile's amending law is Ley 21.855 and its DPIA duty is Art. 15 ter; Sri Lanka's s. 24 DPIA duty commences 2027-01-01 on an enumerated list. Some thirty entries now carry `[official publication]` or `[regulator site]`. Twenty-two unconfirmed leads are in the log's Open line. See `CHANGELOG.md`.
 - **v4.5.1** — 2026-12-13 delta currency pass (suite 100/100; reference text only, no builder change). First pass with official fetches: EUR-Lex, legislation.gov.uk and fedlex.admin.ch were read, so the GDPR Procedural Regulation (EU) 2025/2518, the DUAA chapter/Royal Assent source note and the Swiss FADP Arts. 22–23 pinpoints move to `[official publication]`. Corrections: the Swiss DPIA exemption needs a code of conduct **submitted to** (not approved by) the FDPIC, and Art. 22(4) adds a legal-obligation exemption; Regulation 2025/2518 reaches investigations opened and complaints lodged **after** 2 April 2027, with a 15-month draft-decision limit extendable once by up to 12 months. Screening catalog: **Chile's Ley 21.719 now enters into force 2027-10-15** (LeyChile consolidated text), and **Sri Lanka's 2027-01-01 commencement covers only ss. 2–3 and Parts I and III** — no date for data-subject rights or penalties. Not confirmed (official sites refuse the fetch): Australia's Children's Code registration, Colorado's ADMT rules — see the log's Open line. docx 9.16.2. See `CHANGELOG.md`.

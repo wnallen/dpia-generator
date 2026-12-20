@@ -1,0 +1,348 @@
+{
+  "systemName": "Workplace AI Assistant",
+  "date": "2026-12-20",
+  "tier": "standard",
+  "controller": "Kestrel Tooling GmbH",
+  "dpo": "M. Okafor",
+  "reference": "DPIA-2026-015",
+  "status": "Draft",
+  "jurisdictions": [
+    "eu-gdpr"
+  ],
+  "art36": false,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SUMMARY AND DECISION"
+    },
+    {
+      "type": "para",
+      "text": "Recommendation: proceed, on three conditions that must be met before the first licence is assigned."
+    },
+    {
+      "type": "para",
+      "text": "This DPIA assesses the rollout of an AI assistant inside the company's office suite to 400 office staff. The assistant drafts, summarises and searches using the mail, chat and documents each user can already open. A DPIA is mandatory: the processing uses new technology on employees' data and creates a capability to observe them (Art. 35(1) GDPR; WP248rev01 criteria 3, 7 and 8 [model knowledge - verify])."
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "R1 - Old, over-shared folders (HR, works council) surface in colleagues' answers: residual Medium.",
+        "R2 - An inaccurate summary about a person is relied on in a decision: residual Medium.",
+        "R3 - Prompt and usage logs are used to assess individual employees: residual Medium."
+      ]
+    },
+    {
+      "type": "para",
+      "text": "No residual risk rates High, so prior consultation of the supervisory authority under Article 36 is not required. The conditions are mitigations M1 to M3 in section 5: verify the permissions clean-up, adopt the no-sole-reliance rule, and sign the works agreement on logs."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SCOPE AND BASIS"
+    },
+    {
+      "type": "para",
+      "text": "Scope: EU GDPR only; all users are employed in Germany. Assumptions the controller should correct if wrong: the vendor acts as processor under the standard enterprise terms, and web search grounding is switched off. Prior-work reconciliation could not be performed: the conversation-history search was unavailable and no prior files were supplied. If a prior DPIA exists, its conclusions have not been reconciled and the severity floor rule has not been applied. The employee privacy notice was not supplied, so the notice check is open item 1."
+    },
+    {
+      "type": "para",
+      "text": "Reference analog: the SURF / Privacy Company DPIA on a comparable assistant (v1.5, November 2025), used for the risk list and the customer-side measures. It assesses an education-sector contract, so its ratings are not carried over; each risk below is scored on this deployment's facts."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "1. THE PROCESSING"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Element",
+        "Facts"
+      ],
+      "rows": [
+        [
+          "Purpose",
+          "Faster drafting, summarising and finding of work content. Not used to evaluate staff."
+        ],
+        [
+          "Data",
+          "Content of mail, chat, documents and meeting transcripts; prompts and answers; vendor usage telemetry. Special-category data appears incidentally (sick notes, works-council files)."
+        ],
+        [
+          "Data subjects",
+          "400 office employees; customers, suppliers and applicants named in content."
+        ],
+        [
+          "Recipients",
+          "Vendor as processor, EU data boundary [user provided]. Sub-processors per the vendor's published list (not version-checked in this run)."
+        ],
+        [
+          "Retention",
+          "Prompts and answers: 180 days [user provided]. Vendor telemetry: 18 months per the analog DPIA; the controller cannot shorten it."
+        ],
+        [
+          "Transfers",
+          "Support access from outside the EEA is possible under the vendor's terms; mechanism not verified (open item 2)."
+        ],
+        [
+          "Automated decisions / AI",
+          "Generative AI assists; it takes no decision about anyone."
+        ]
+      ],
+      "widths": [
+        24,
+        76
+      ]
+    },
+    {
+      "type": "para",
+      "text": "Context: an employment relationship. Staff cannot realistically refuse a tool their employer deploys, and would not expect documents filed years ago to become easier for colleagues to find."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "2. NECESSITY AND PROPORTIONALITY"
+    },
+    {
+      "type": "para",
+      "text": "Necessity. The benefit comes from grounding answers in work content, so a version without that access would not serve the purpose. A narrower rollout would: licences go first to teams whose content has passed the permissions review, and HR, works-council and occupational-health sites are excluded from grounding altogether."
+    },
+    {
+      "type": "para",
+      "text": "Lawful basis. Legitimate interests, Art. 6(1)(f): the interest in efficient knowledge work is real; no less intrusive tool gives the same result; and the balance favours the controller only once over-sharing is fixed and evaluative use is ruled out. Consent is not an option between employer and employee. The works council's co-determination right applies and its agreement is a precondition, not a courtesy (German works constitution law [model knowledge - verify])."
+    },
+    {
+      "type": "para",
+      "text": "Principles. Minimisation depends entirely on permissions, because the assistant sees whatever the user can see. Accuracy: generated statements about people are personal data and can be wrong. Storage limitation: 180 days for prompts is proportionate; the vendor's 18-month telemetry retention is not within the controller's gift and is recorded as accepted risk R4. Purpose limitation: the risk is drift into performance monitoring."
+    },
+    {
+      "type": "para",
+      "text": "Rights. Access and erasure work through the existing e-discovery tooling once it is extended to prompt history. Article 22 is not engaged while no decision rests solely on the assistant's output."
+    },
+    {
+      "type": "para",
+      "text": "Conclusion: the processing is conditionally proportionate, on mitigations M1 to M3."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "3. CONSULTATION"
+    },
+    {
+      "type": "para",
+      "text": "DPO: this draft is the basis for the DPO's advice under Art. 35(2). Data subjects: the works council is consulted under Art. 35(9) and must agree the rules on logs (M3). Others: IT Security for the permissions review, HR for the usage rule."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "4. RISKS"
+    },
+    {
+      "type": "para",
+      "text": "Risks are scored on a 3x3 likelihood x severity matrix (CNIL PIA method), severity judged from the data subject's side. Residual scores count controls that exist or are already scheduled; section 5 adds what is still needed."
+    },
+    {
+      "type": "riskRegister",
+      "id": "main",
+      "rows": [
+        {
+          "id": "R1",
+          "risk": "Over-shared HR, works-council or sick-leave folders surface in colleagues' answers",
+          "likelihood": "High",
+          "severity": "High",
+          "controls": "Permissions review of all sites (scheduled); HR, works-council and health sites excluded from grounding",
+          "residualLikelihood": "Low",
+          "residualSeverity": "High",
+          "mitigatedLikelihood": "Low",
+          "mitigatedSeverity": "Medium"
+        },
+        {
+          "id": "R2",
+          "risk": "An inaccurate generated summary about a person is relied on in an HR or customer decision",
+          "likelihood": "Medium",
+          "severity": "High",
+          "controls": "User training; outputs labelled as AI-generated",
+          "residualLikelihood": "Low",
+          "residualSeverity": "High"
+        },
+        {
+          "id": "R3",
+          "risk": "Managers or IT use prompt and usage logs to assess individual employees",
+          "likelihood": "Medium",
+          "severity": "Medium",
+          "controls": "Log access limited to two administrators",
+          "residualLikelihood": "Medium",
+          "residualSeverity": "Medium",
+          "mitigatedLikelihood": "Low",
+          "mitigatedSeverity": "Medium"
+        },
+        {
+          "id": "R4",
+          "risk": "Vendor keeps pseudonymised usage telemetry for 18 months; re-identification by the vendor",
+          "likelihood": "Low",
+          "severity": "Medium",
+          "controls": "Vendor contractual limits on use; no controller-side control available",
+          "residualLikelihood": "Low",
+          "residualSeverity": "Medium"
+        },
+        {
+          "id": "R5",
+          "risk": "Illegitimate access: a compromised account uses the assistant to harvest mail and files quickly",
+          "likelihood": "Medium",
+          "severity": "High",
+          "controls": "Multi-factor sign-in; sign-in risk policies",
+          "residualLikelihood": "Low",
+          "residualSeverity": "High"
+        },
+        {
+          "id": "R6",
+          "risk": "Unwanted change or loss of prompt history needed to answer an access request",
+          "likelihood": "Low",
+          "severity": "Low",
+          "controls": "Standard mailbox retention and backup",
+          "residualLikelihood": "Low",
+          "residualSeverity": "Low"
+        }
+      ]
+    },
+    {
+      "type": "para",
+      "text": "R1. Any colleague can cause this with an ordinary question; no intent is needed. Years of company-wide sharing links make it realistic. Exposure of sickness or disciplinary records to colleagues cannot be undone, hence severity High. The analog DPIA rates over-sharing low only because it assumes the customer has cleaned up first - the same condition applied here."
+    },
+    {
+      "type": "para",
+      "text": "R2. The analog DPIA keeps inaccurate personal data in outputs at medium after two rounds of vendor changes, and notes the interface invites users to treat answers as fact. Training lowers likelihood; it does not change what a wrong statement in a personnel matter does to the person."
+    },
+    {
+      "type": "para",
+      "text": "R3. Two administrators can read who asked what. Nothing yet forbids a manager from asking them. The risk is the chilling effect as much as actual use."
+    },
+    {
+      "type": "para",
+      "text": "R5. The assistant does not widen what an attacker can reach, but it makes a stolen session far more productive."
+    },
+    {
+      "type": "matrix",
+      "stage": "residual",
+      "source": "main",
+      "title": "Residual risk"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "5. MEASURES"
+    },
+    {
+      "type": "mitigations",
+      "source": "main",
+      "rows": [
+        {
+          "id": "M1",
+          "measure": "Sample-check 50 sites after the permissions review and before each licence wave; no wave starts with open findings",
+          "kind": "Technical",
+          "risks": [
+            "R1"
+          ],
+          "owner": "IT Security Lead",
+          "due": "pre-launch"
+        },
+        {
+          "id": "M2",
+          "measure": "Written rule: no decision about a person rests on assistant output alone; the author checks facts about people against the source",
+          "kind": "Organizational",
+          "risks": [
+            "R2"
+          ],
+          "owner": "HR Director",
+          "due": "pre-launch",
+          "effect": "Likelihood lower; rating stays Medium and is accepted"
+        },
+        {
+          "id": "M3",
+          "measure": "Works agreement: logs are never used to assess individuals; administrator access is itself logged and reviewed quarterly",
+          "kind": "Organizational",
+          "risks": [
+            "R3"
+          ],
+          "owner": "HR Director with the works council",
+          "due": "pre-launch"
+        },
+        {
+          "id": "M4",
+          "measure": "Restrict assistant licences to managed devices through conditional access",
+          "kind": "Technical",
+          "risks": [
+            "R5"
+          ],
+          "owner": "IT Security Lead",
+          "due": "2027-02-28",
+          "effect": "Rating stays Medium (severity unchanged) and is accepted"
+        }
+      ]
+    },
+    {
+      "type": "para",
+      "text": "Article 36: prior consultation is not required, because no residual risk rates High. The Medium residuals call for the DPO's advice and a review in twelve months."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "6. JURISDICTIONAL DIVERGENCE"
+    },
+    {
+      "type": "para",
+      "text": "Not applicable - EU-only scope."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "7. CONCLUSION"
+    },
+    {
+      "type": "para",
+      "text": "Proceed once M1 to M3 are done. Accepted risks: R2 and R5 stay Medium because their severity cannot be engineered away; R4 is Low and outside the controller's control short of ending the contract."
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Open item 1: check the employee privacy notice against this processing before sign-off.",
+        "Open item 2: confirm the transfer mechanism for vendor support access and whether the vendor's US entity is on the Data Privacy Framework list on the day of signing.",
+        "Open item 3: the analog DPIA has a later update (May 2026) that was not read; confirm nothing in it changes R2 or R4."
+      ]
+    },
+    {
+      "type": "para",
+      "text": "Review: in twelve months, and earlier on a new sub-processor, a material change to the assistant's features or the vendor's terms, a change in law, or an incident."
+    },
+    {
+      "type": "signature",
+      "rows": [
+        [
+          "Controller",
+          "",
+          ""
+        ],
+        [
+          "Data Protection Officer",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "APPENDIX A - SOURCES"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Regulation (EU) 2016/679, Arts. 5, 6(1)(f), 22, 35, 36 [official publication].",
+        "Privacy Company for SURF, DPIA Microsoft 365 Copilot for Education, v1.5, 25 November 2025, pp. 11-14, 205-216, https://www.surf.nl/files/2024-12/20241218-dpia-microsoft-365-copilot.pdf [publisher site] - read 2026-12-20 via the skill's analog card; not re-fetched in this run.",
+        "Article 29 Working Party, Guidelines on DPIA (WP248rev01), criteria 3, 7, 8 [model knowledge - verify].",
+        "German works constitution law on co-determination for technical monitoring equipment [model knowledge - verify] - provision to be pinpointed by the reviewer."
+      ]
+    }
+  ]
+}

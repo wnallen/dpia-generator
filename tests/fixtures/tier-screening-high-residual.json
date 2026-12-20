@@ -1,0 +1,21 @@
+{
+  "systemName": "Screening With High Residual",
+  "date": "2026-12-20",
+  "tier": "screening",
+  "art36": true,
+  "status": "Requires Art. 36 Prior Consultation",
+  "blocks": [
+    {
+      "type": "riskRegister",
+      "rows": [
+        {
+          "id": "R1",
+          "risk": "A High residual in a screening memo.",
+          "likelihood": "High",
+          "severity": "High",
+          "controls": "None."
+        }
+      ]
+    }
+  ]
+}

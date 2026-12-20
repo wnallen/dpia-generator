@@ -1,0 +1,187 @@
+{
+  "systemName": "Reception Visitor Sign-In",
+  "date": "2026-12-20",
+  "tier": "screening",
+  "controller": "Kestrel Tooling GmbH",
+  "dpo": "M. Okafor",
+  "reference": "DPIA-2026-014",
+  "status": "Draft",
+  "jurisdictions": [
+    "eu-gdpr"
+  ],
+  "art36": false,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "1. SCREENING CONCLUSION"
+    },
+    {
+      "type": "para",
+      "text": "A DPIA is not required. The tablet sign-in at the Kassel reception meets none of the Article 35(3) GDPR triggers and none of the nine WP248rev01 criteria [model knowledge - verify], and it is not on the German supervisory authorities' list of processing that always needs a DPIA (list not fetched in this run; see Sources). We recommend the controller proceed, with the two small measures in section 4."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "2. THE PROCESSING"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Element",
+        "Facts"
+      ],
+      "rows": [
+        [
+          "Purpose",
+          "Know who is on site for fire safety and site security; tell the host a visitor has arrived."
+        ],
+        [
+          "Data",
+          "Visitor name, employer, host, arrival and departure time. No photo, no ID scan, no health questions."
+        ],
+        [
+          "Data subjects",
+          "About 30 business visitors a week. No children, no patients; employees appear only as hosts."
+        ],
+        [
+          "Recipients",
+          "Reception staff and the host. Processor: the sign-in software vendor, hosted in Frankfurt [user provided]."
+        ],
+        [
+          "Retention",
+          "30 days, then automatic deletion [user provided]."
+        ],
+        [
+          "Transfers",
+          "None outside the EEA [user provided]."
+        ],
+        [
+          "Automated decisions / AI",
+          "None."
+        ]
+      ],
+      "widths": [
+        26,
+        74
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "3. THE SCREEN"
+    },
+    {
+      "type": "table",
+      "columns": [
+        "Test",
+        "Met?",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Art. 35(3)(a) systematic and extensive evaluation with significant effects",
+          "No",
+          "Nothing is evaluated or decided."
+        ],
+        [
+          "Art. 35(3)(b) large-scale special-category or criminal data",
+          "No",
+          "No such data is collected."
+        ],
+        [
+          "Art. 35(3)(c) large-scale systematic monitoring of a public area",
+          "No",
+          "A private reception; a log entry, not monitoring."
+        ],
+        [
+          "WP248 criteria 1-9",
+          "0 of 9",
+          "No scoring, automated decision, monitoring, sensitive data, large scale, dataset matching, vulnerable subjects, novel technology, or gatekeeping of a service: a visitor who declines is signed in on paper."
+        ],
+        [
+          "National Art. 35(4) list",
+          "Not checked",
+          "The list could not be fetched; nothing in this processing resembles a listed type, but the DPO should confirm."
+        ]
+      ],
+      "widths": [
+        40,
+        12,
+        48
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "4. RISKS NOTED"
+    },
+    {
+      "type": "riskRegister",
+      "rows": [
+        {
+          "id": "R1",
+          "risk": "Later visitors read earlier visitors' names and employers on the tablet",
+          "likelihood": "Medium",
+          "severity": "Low",
+          "controls": "Screen clears after each sign-in; no visible visitor list",
+          "residualLikelihood": "Low",
+          "residualSeverity": "Low"
+        },
+        {
+          "id": "R2",
+          "risk": "The log is kept and later used to track an individual's visits (function creep)",
+          "likelihood": "Low",
+          "severity": "Medium",
+          "controls": "30-day automatic deletion; access limited to reception and facilities",
+          "residualLikelihood": "Low",
+          "residualSeverity": "Medium"
+        }
+      ]
+    },
+    {
+      "type": "para",
+      "text": "Two measures before go-live: confirm that the deletion job actually runs (facilities manager), and place the short privacy notice next to the tablet (DPO)."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "5. WHAT WOULD CHANGE THIS"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Adding photos, ID scans, health declarations or vehicle plates.",
+        "Keeping the log longer than 30 days or linking it to access-control or CCTV data.",
+        "Using the tablet at a site open to the public."
+      ]
+    },
+    {
+      "type": "para",
+      "text": "Any of these needs a fresh screen, and the first two a DPIA."
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SOURCES AND SIGN-OFF"
+    },
+    {
+      "type": "bullets",
+      "items": [
+        "Regulation (EU) 2016/679, Art. 35(1), (3), (4) [official publication].",
+        "Article 29 Working Party, Guidelines on DPIA (WP248rev01), nine criteria [model knowledge - verify].",
+        "Open: German supervisory authorities' Art. 35(4) list not fetched in this run - DPO to confirm."
+      ]
+    },
+    {
+      "type": "signature",
+      "rows": [
+        [
+          "Data Protection Officer",
+          "",
+          ""
+        ]
+      ]
+    }
+  ]
+}

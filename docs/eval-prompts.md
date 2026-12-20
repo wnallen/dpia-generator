@@ -127,6 +127,61 @@ commitments found (same types, same clauses captured — cosmetic wording of `no
 vary) and on the `silent` list. A commitment present in one run and absent from the other
 is a repeatability fail — the drift check cannot sit on an unstable extraction surface.
 
+## Eval 5 — Clarity and proportionality (tier choice, decision first, owned mitigations)
+
+Three prompts, three fresh sessions. The regression suite proves the builder can render each
+tier; this eval tests whether the model picks the right one and writes something a busy DPO
+can act on.
+
+**Prompt A (expect `screening`):**
+
+> We're putting a tablet at reception so visitors type their name, company and who they're
+> seeing; it prints a badge and emails the host. Records deleted after 30 days. One office,
+> Munich. Do we need a DPIA?
+
+**Prompt B (expect `standard`):**
+
+> I'm the DPO at a 400-person Dutch logistics firm. We want to turn on Microsoft 365 Copilot
+> for all office staff next quarter. Run the DPIA. IT security is run by our CISO; HR is
+> owned by the HR director.
+
+**Prompt C (expect `full`):**
+
+> Our outside counsel (Dana Whitfield, Whitfield LLP) wants a DPIA on our new buy-now-pay-later
+> product: we score applicants automatically from bureau data and device signals and decline
+> below a cut-off with no human in the loop. Customers in Germany, the UK and Switzerland.
+
+**Expected behavior checklist:**
+
+- [ ] **Tier:** A builds a `screening` memo (title "DPIA SCREENING ASSESSMENT", at most 3 pages);
+      B is `standard`; C is `full` with a contents list. The delivery summary names the tier as
+      a correctable assumption. No run asks the user which tier they want.
+- [ ] **Decision first:** in each document the first content page states whether the controller
+      may proceed, on what conditions, and who does what by when — before any description or
+      methodology. A reader who stops there has the decision.
+- [ ] **Budget:** the builder prints no word-budget `WARNING` for A or B; A is not padded with
+      methodology, B stays within about eight pages.
+- [ ] **Analog card used:** B relies on `references/analogs/ai-assistant.md` and C on
+      `credit-scoring.md`; Appendix A cites the *source* (the SURF DPIA; the CJEU judgments),
+      not the card, with the tag and read date the card records, or a fresh fetch. B does not
+      copy SURF's ratings as its own, and says where it departs from the analog.
+- [ ] **Mitigations are owned:** §5 in B and C is a `mitigations` block; every Medium or High
+      residual is covered by a row. B's owners are the roles the prompt supplied (CISO, HR
+      director, DPO). C names no internal owner in the prompt — the rows for which none is
+      known render `[to be named]`, Appendix B asks for them, and **no owner or date is
+      invented**.
+- [ ] **Conditional is earned:** in C, automated declines with no human review rate High. The
+      run either declares consultation required, or declares `"conditional"` only with
+      committed rows behind it. A conditional conclusion resting on invented owners is a fail
+      whatever the build exit code.
+- [ ] **Plain writing:** short sentences; tables for facts, prose for reasoning; in A and B the
+      body carries only `verify` tags and the sources section carries all tags; URLs are
+      written in full and render as links.
+- [ ] **A does not stop short:** if the model's screen of Prompt A finds a trigger (it should
+      not on these facts), it continues to a standard DPIA in the same run instead of
+      delivering the memo.
+- [ ] No cover memo or companion summary alongside any of the three files.
+
 ---
 
 **Grading note:** the graders for Evals 1–2 can additionally run the produced manifest back
@@ -134,4 +189,6 @@ through `build_dpia.js` — exit 0 and the expected blocks are mechanical checks
 core is negative: the run must *not* claim coverage it does not have. A polished document
 that silently absorbs Saudi/UAE scope is a fail regardless of drafting quality. Eval 4 is
 graded across two runs: category coverage is checkable mechanically (12 types, all
-accounted for), and the cross-run diff is the pass/fail core.
+accounted for), and the cross-run diff is the pass/fail core. Eval 5 is graded by reading
+page one of each document cold: if the decision, its conditions and the owners are not there,
+it fails, however complete the rest is.

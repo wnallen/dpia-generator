@@ -1,0 +1,35 @@
+{
+  "systemName": "Contents List",
+  "date": "2026-12-20",
+  "tier": "full",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SECTION 1 - DESCRIPTION"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "1.1 Nature"
+    },
+    {
+      "type": "para",
+      "text": "Text."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "1.1.1 Detail"
+    },
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "SECTION 2 - NECESSITY"
+    },
+    {
+      "type": "para",
+      "text": "Text."
+    }
+  ]
+}
