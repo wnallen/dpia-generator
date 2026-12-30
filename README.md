@@ -27,6 +27,34 @@ This Skill does not represent the creator's legal positions: it is a tool. Where
 - **Consequential-step gates.** The Skill flags Article 36 prior consultation when residual risk warrants it, checks whether the document is leaving the privilege circle (offering privileged and sanitized versions), and confirms before producing a "ready-to-file" version — but does not file with any authority on the user's behalf.
 - **Consultation duties are noted, not simulated.** Article 35(2) DPO advice and the Article 35(9) data-subject consultation are flagged where they apply, with a note wherever the Skill has substituted its own analysis and a recommendation to confirm.
 
+## Quick start
+
+**Use it as a Skill.** The repository root is the skill folder (`SKILL.md` plus `references/`, `scripts/` and `examples/`).
+
+- *Claude Code:* clone it into your skills directory and install the one dependency.
+
+  ```bash
+  git clone https://github.com/wnallen/dpia-generator.git ~/.claude/skills/dpia-generator
+  cd ~/.claude/skills/dpia-generator && npm ci
+  ```
+
+- *Claude apps:* zip the folder (without `node_modules/` and `.git/`) and upload it as a custom skill. The builder then loads `docx` from the environment's global npm prefix.
+
+Then ask, for example, "Run a DPIA on our new helpdesk AI assistant" (see Usage).
+
+**Try the builder on its own.** No Claude needed; this builds one of the fictional example manifests into a Word document (Node 20 or later, `python3` on `PATH`).
+
+```bash
+git clone https://github.com/wnallen/dpia-generator.git
+cd dpia-generator
+npm ci
+cp examples/standard-ai-assistant.json my-dpia.json
+# edit my-dpia.json: add  "outputDir": "out",  as a top-level field
+DPIA_OUTPUT_ROOTS="$PWD/out" node scripts/build_dpia.js my-dpia.json
+```
+
+The file lands in `out/` as `DPIA_Workplace_AI_Assistant_<date>.docx`. Without `outputDir` the builder writes to `/mnt/user-data/outputs`, the Skills environment's output directory; it refuses any directory outside that, the OS temp directory, or the roots named in `DPIA_OUTPUT_ROOTS`. The manifest schema is the comment at the top of `scripts/build_dpia.js`; exit 3 means a stated rating or consultation conclusion contradicts the risk scores, and is fixed by re-examining the scores, never by editing the rating.
+
 ## Requirements
 
 - Runs inside the Claude Skills environment with `conversation_search`, `web_search`, and `web_fetch` available (prior-work reconciliation and live citation verification).
@@ -55,6 +83,8 @@ dpia-generator/
 ├── README.md
 ├── CHANGELOG.md                      # Long-form release record (SKILL.md ## Version is canonical)
 ├── LICENSE
+├── CONTRIBUTING.md                   # How to change the builder, the legal content and the skill text
+├── SECURITY.md                       # Private vulnerability reporting and what is in scope
 ├── package.json                      # Pinned docx dependency; `npm test` runs the suite
 ├── package-lock.json
 ├── .gitignore
