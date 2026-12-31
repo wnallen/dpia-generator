@@ -46,7 +46,7 @@ The reference layer is only useful if a reviewer can see how far to trust each l
 - Give the instrument, the pinpoint, the URL you read and the date you read it.
 - Corrections are welcome and are the most valuable contribution. Say what the file states, what
   the source states, and link the source.
-- A new jurisdiction follows the promotion path in the README's Maintenance section: screening
+- A new jurisdiction follows the promotion path in `docs/maintenance.md`: screening
   entry first, then a full module with a registry code in the builder and a fixture if the regime
   introduces new gate behaviour.
 - Dated verification passes are recorded in `references/currency-log.md`.
